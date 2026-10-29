@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_CronManager – Admin Menu Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-cron-manager
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="SMCstylus_CronManager::section" title="Cron Manager" module="SMCstylus_CronManager"
+             parent="SMCstylus_MainCore::root" sortOrder="260" resource="Magento_Backend::admin"/>
+        <add id="SMCstylus_CronManager::overview" title="Overview" module="SMCstylus_CronManager"
+             parent="SMCstylus_CronManager::section" action="smccronmanager/overview/index" sortOrder="261"
+             resource="SMCstylus_CronManager::view"/>
+        <add id="SMCstylus_CronManager::jobs" title="Jobs" module="SMCstylus_CronManager"
+             parent="SMCstylus_CronManager::section" action="smccronmanager/jobs/index" sortOrder="262"
+             resource="SMCstylus_CronManager::view"/>
+        <add id="SMCstylus_CronManager::history" title="History" module="SMCstylus_CronManager"
+             parent="SMCstylus_CronManager::section" action="smccronmanager/history/index" sortOrder="263"
+             resource="SMCstylus_CronManager::view"/>
+        <add id="SMCstylus_CronManager::feeds" title="Feeds" module="SMCstylus_CronManager"
+             parent="SMCstylus_CronManager::section" action="smccronmanager/feeds/index" sortOrder="264"
+             resource="SMCstylus_CronManager::view"/>
+        <add id="SMCstylus_CronManager::smc" title="SMCstylus" module="SMCstylus_CronManager"
+             parent="SMCstylus_CronManager::section" action="smccronmanager/smc/index" sortOrder="265"
+             resource="SMCstylus_CronManager::view"/>
+        <add id="SMCstylus_CronManager::config" title="Configuration" module="SMCstylus_CronManager"
+             parent="SMCstylus_CronManager::section" action="adminhtml/system_config/edit/section/smc_cron_manager"
+             sortOrder="266" resource="SMCstylus_CronManager::config"/>
+        <add id="SMCstylus_CronManager::help" title="Help" module="SMCstylus_CronManager"
+             parent="SMCstylus_CronManager::section" action="smccronmanager/help/index" sortOrder="267"
+             resource="SMCstylus_CronManager::view"/>
+        <add id="SMCstylus_CronManager::about" title="About" module="SMCstylus_CronManager"
+             parent="SMCstylus_CronManager::section" action="smccronmanager/about/index" sortOrder="268"
+             resource="SMCstylus_CronManager::about"/>
+    </menu>
+</config>

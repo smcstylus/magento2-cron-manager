@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_CronManager – Database Schema.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-cron-manager
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="smcstylus_cron_job_override" resource="default" engine="innodb" comment="SMCstylus Cron Manager - Job overrides">
+        <column xsi:type="varchar" name="job_code" length="255" nullable="false" comment="Job code"/>
+        <column xsi:type="boolean" name="is_disabled" nullable="false" default="false" comment="Job disabled"/>
+        <column xsi:type="varchar" name="cron_expr" length="127" nullable="true" comment="Schedule override, empty for the module's own"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP" comment="Updated"/>
+        <column xsi:type="varchar" name="updated_by" length="64" nullable="true" comment="Admin user name"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="job_code"/>
+        </constraint>
+    </table>
+    <table name="smcstylus_cron_incident" resource="default" engine="innodb" comment="SMCstylus Cron Manager - Incidents">
+        <column xsi:type="int" name="incident_id" unsigned="true" nullable="false" identity="true" comment="Incident ID"/>
+        <column xsi:type="varchar" name="type" length="32" nullable="false" comment="Incident type"/>
+        <column xsi:type="varchar" name="job_code" length="255" nullable="true" comment="Job code"/>
+        <column xsi:type="varchar" name="subject_key" length="64" nullable="false" default="" comment="Subject within the type, e.g. a feed or a run"/>
+        <column xsi:type="timestamp" name="opened_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Opened (UTC)"/>
+        <column xsi:type="timestamp" name="last_seen_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Last seen (UTC)"/>
+        <column xsi:type="timestamp" name="notified_at" nullable="true" comment="Alert sent (UTC)"/>
+        <column xsi:type="timestamp" name="resolved_at" nullable="true" comment="Resolved (UTC)"/>
+        <column xsi:type="text" name="details" nullable="true" comment="Details"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="incident_id"/>
+        </constraint>
+        <index referenceId="SMCSTYLUS_CRON_INCIDENT_TYPE_JOB_CODE_SUBJECT_KEY_RESOLVED_AT" indexType="btree">
+            <column name="type"/>
+            <column name="job_code"/>
+            <column name="subject_key"/>
+            <column name="resolved_at"/>
+        </index>
+    </table>
+    <table name="smcstylus_cron_run_report" resource="default" engine="innodb" comment="SMCstylus Cron Manager - Run reports">
+        <column xsi:type="int" name="report_id" unsigned="true" nullable="false" identity="true" comment="Report ID"/>
+        <column xsi:type="varchar" name="job_code" length="255" nullable="false" comment="Job code"/>
+        <column xsi:type="int" name="schedule_id" unsigned="true" nullable="true" comment="cron_schedule row"/>
+        <column xsi:type="int" name="claimed" unsigned="true" nullable="false" default="0" comment="Items taken"/>
+        <column xsi:type="int" name="processed" unsigned="true" nullable="false" default="0" comment="Items processed"/>
+        <column xsi:type="int" name="failed" unsigned="true" nullable="false" default="0" comment="Items failed"/>
+        <column xsi:type="varchar" name="stopped_by" length="32" nullable="false" default="" comment="Why the run stopped"/>
+        <column xsi:type="decimal" name="seconds" scale="3" precision="10" nullable="false" default="0" comment="Duration"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Created (UTC)"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="report_id"/>
+        </constraint>
+        <index referenceId="SMCSTYLUS_CRON_RUN_REPORT_JOB_CODE_CREATED_AT" indexType="btree">
+            <column name="job_code"/>
+            <column name="created_at"/>
+        </index>
+    </table>
+</schema>

@@ -1,0 +1,290 @@
+What it does,Ce face
+See every cron job,Vezi fiecare sarcină cron
+"The jobs of all modules with their schedule, last run and success rate, and a timeline of the last hours.","Sarcinile tuturor modulelor, cu programarea, ultima rulare și rata de succes, plus o axă de timp a ultimelor ore."
+Know when cron stops,Afli când se oprește cron-ul
+"Alerts by email when cron stops, a job keeps failing, hangs or is missed.","Alerte pe email când cron-ul se oprește, o sarcină eșuează mereu, se blochează sau este ratată."
+Control the jobs,Controlezi sarcinile
+"Run a job now, disable it or change its schedule, without touching the module that owns it.","Rulezi o sarcină acum, o dezactivezi sau îi schimbi programarea, fără să umbli la modulul căruia îi aparține."
+1. Overview,1. Privire de ansamblu
+2. Jobs,2. Sarcini
+3. History,3. Istoric
+4. Feeds,4. Feed-uri
+5. SMCstylus modules,5. Modulele SMCstylus
+success %1 min,succes %1 min
+failure %1 min,eșec %1 min
+System > Cron (Scheduled Tasks),Sistem > Cron (sarcini programate)
+SMCstylus Cron Manager - About,SMCstylus Cron Manager - Despre
+SMCstylus Cron Manager - Help,SMCstylus Cron Manager - Ajutor
+Cron Manager,Cron Manager
+General,General
+Enabled,Activat
+Turns off alerts and the checks of the module. The screens stay available.,Oprește alertele și verificările modulului. Ecranele rămân disponibile.
+Cron history,Istoric cron
+"How long Magento keeps the rows of cron_schedule, per cron group.","Cât timp păstrează Magento rândurile din cron_schedule, pe grupă cron."
+Alerts,Alerte
+Recipients,Destinatari
+Email addresses separated by commas. Alerts are sent only when at least one valid address is set.,Adrese de email separate prin virgulă. Alertele se trimit doar dacă este setată cel puțin o adresă validă.
+Sender,Expeditor
+Email Template,Șablon email
+Cron Stopped After (minutes),Cron oprit după (minute)
+No job has run for this long.,Nicio sarcină nu a rulat de atâta timp.
+Job Failing After (runs in a row),Sarcină eșuată după (rulări la rând)
+Job Stuck After (minutes),Sarcină blocată după (minute)
+A job still running after this long.,O sarcină încă în rulare după atâta timp.
+Missed Runs per Hour,Rulări ratate pe oră
+Alert when a job misses this many runs within an hour.,Alertă când o sarcină ratează atâtea rulări într-o oră.
+Jobs Left Out of Alerts,Sarcini excluse din alerte
+One job code per line.,Un cod de sarcină pe linie.
+Daily Digest,Rezumat zilnic
+One email a day with the open incidents and the slowest jobs.,Un email pe zi cu incidentele deschise și cele mai lente sarcini.
+Check from the Storefront,Verificare din site
+"Cron cannot report that it has stopped, so the storefront checks it while visitors browse.","Cron-ul nu poate anunța că s-a oprit, așa că site-ul îl verifică în timp ce vizitatorii navighează."
+Check Every (minutes),Verifică la fiecare (minute)
+Health URL,URL de sănătate
+Token,Token
+For an outside monitor. Empty: the URL is off.,Pentru un monitor extern. Gol: URL-ul este oprit.
+Sources,Surse
+Show Amasty Feed,Arată Amasty Feed
+No: hides the tab and stops the stale feed alerts of this source.,Nu: ascunde tabul și oprește alertele de feed întârziat ale acestei surse.
+Show Magebees ProductFeed,Arată Magebees ProductFeed
+Show SMCstylus Modules,Arată modulele SMCstylus
+Retention,Păstrare
+Keep Run Reports (days),Păstrează rapoartele de rulare (zile)
+Overview,Privire de ansamblu
+Jobs,Sarcini
+History,Istoric
+Feeds,Feed-uri
+SMCstylus,SMCstylus
+Configuration,Configurare
+Help,Ajutor
+About,Despre
+SMCstylus Modules,Module SMCstylus
+View Cron Status,Vezi starea cron
+"Run, Disable and Reschedule Jobs","Rulează, dezactivează și reprogramează sarcini"
+About Page,Pagina Despre
+"One email per problem when it starts and one ""recovered"" email when it is over, plus an optional daily digest of what is still open.","Un email per problemă când începe și un email „recuperat” când se termină, plus un rezumat zilnic opțional al celor încă deschise."
+Cron Manager: %1 open incident(s),Cron Manager: %1 incident(e) deschis(e)
+%1 incident(s) are still open.,%1 incident(e) sunt încă deschise.
+Recovered: %1,Recuperat: %1
+Cron alert: %1,Alertă cron: %1
+%1 is back to normal.,%1 funcționează din nou normal.
+Resolved,Rezolvat
+Open,Deschis
+Cron,Cron
+Cron has stopped,Cron s-a oprit
+Job keeps failing,Sarcina eșuează în continuu
+Job is stuck,Sarcina e blocată
+Job misses its schedule,Sarcina își ratează programarea
+Job fails on some items,Sarcina eșuează la unele elemente
+Feed is late,Feed-ul întârzie
+"No cron job has run for a while, so nothing scheduled is running.","De o vreme nu a rulat nicio sarcină cron, deci nimic programat nu rulează."
+The last runs of %1 all ended in an error.,Ultimele rulări ale lui %1 s-au terminat toate cu eroare.
+%1 has been running far longer than it should.,%1 rulează de mult mai mult decât ar trebui.
+%1 has missed several scheduled runs in the last hour.,%1 a ratat mai multe rulări programate în ultima oră.
+"The runs of %1 finish, but some items fail every time.","Rulările lui %1 se termină, dar unele elemente eșuează de fiecare dată."
+The feed %1 was not generated on time.,Feed-ul %1 nu a fost generat la timp.
+Status,Stare
+Since,De la
+Details,Detalii
+Open the Jobs page,Deschide pagina Sarcini
+No job has run since the module was installed.,Nicio sarcină nu a rulat de când a fost instalat modulul.
+The last job ran %1 minutes ago.,Ultima sarcină a rulat acum %1 minute.
+"Cron has stopped. %1 <a href=""%2"">Open Cron Manager</a>","Cron s-a oprit. %1 <a href=""%2"">Deschide Cron Manager</a>"
+Delete,Șterge
+Mark as failed,Marchează ca eșuat
+Delete Rows,Șterge rândurile
+Delete the selected history rows?,Ștergi rândurile de istoric selectate?
+Mark as Failed,Marchează ca eșuat
+Mark the selected running rows as failed? Rows in any other state are left alone.,Marchezi ca eșuate rândurile selectate care rulează? Rândurile în orice altă stare rămân neatinse.
+ID,ID
+Job,Sarcină
+Messages,Mesaje
+Created,Creat
+Scheduled,Programat
+Executed,Executat
+Finished,Terminat
+Duration (s),Durată (s)
+Pending,În așteptare
+Running,Rulează
+Success,Succes
+Missed,Ratat
+Error,Eroare
+Never,Niciodată
+Disabled,Dezactivat
+Cron History,Istoric cron
+Cron Jobs,Sarcini cron
+%1 history row(s) deleted.,%1 rând(uri) de istoric șterse.
+%1 of %2 selected row(s) were running and are now marked as failed.,%1 din %2 rânduri selectate rulau și sunt acum marcate ca eșuate.
+"""%1"" is queued: the next cron run (within a minute) picks it up.",„%1” este în coadă: următoarea rulare cron (în cel mult un minut) o preia.
+"""%1"" is disabled and its pending runs were removed.","„%1” este dezactivată, iar rulările ei în așteptare au fost șterse."
+"""%1"" is enabled.",„%1” este activată.
+"""%1"" is back on the schedule of its module.",„%1” a revenit la programarea modulului ei.
+"""%1"" is rescheduled to ""%2"".",„%1” este reprogramată la „%2”.
+All modules,Toate modulele
+All groups,Toate grupele
+Any status,Orice stare
+Only with problems,Doar cu probleme
+Filter,Filtrează
+Reset filters,Resetează filtrele
+%1 job(s),%1 sarcină/sarcini
+No job matches the filters.,Nicio sarcină nu corespunde filtrelor.
+Schedule,Programare
+Next run,Următoarea rulare
+Last run,Ultima rulare
+Avg (s),Medie (s)
+Success 7d,Succes 7z
+Actions,Acțiuni
+Overridden,Suprascrisă
+Module default: %1,Implicit din modul: %1
+Run now,Rulează acum
+Enable first,Activează întâi
+Enable,Activează
+Disable,Dezactivează
+"Disable ""%1""? Its pending runs are removed.",Dezactivezi „%1”? Rulările ei în așteptare se șterg.
+"""%1"" is a critical Magento job. Really disable it?",„%1” este o sarcină Magento critică. O dezactivezi sigur?
+Cron expression,Expresie cron
+Reschedule,Reprogramează
+Reset,Resetează
+Invalid cron expression,Expresie cron invalidă
+No run within the next 31 days,Nicio rulare în următoarele 31 de zile
+Next runs,Următoarele rulări
+On schedule,La timp
+Late,Întârziat
+Manual,Manual
+Unused,Nefolosit
+just now,chiar acum
+%1 min ago,acum %1 min
+%1 h ago,acum %1 h
+%1 days ago,acum %1 zile
+Cron stopped,Cron oprit
+Job failing,Sarcină cu erori
+Job stuck,Sarcină blocată
+Job missed,Sarcină ratată
+Job partial,Sarcină parțială
+Feed stale,Feed depășit
+Cron Feeds,Feed-uri cron
+SMCstylus Cron Jobs,Sarcini cron SMCstylus
+Cron Overview,Prezentare cron
+No job has run yet,Nicio sarcină nu a rulat încă
+Cron is running,Cron-ul funcționează
+Cron seems to be stopped,Cron-ul pare oprit
+Waiting,În așteptare
+OK,OK
+Stopped,Oprit
+Last job ran %1,Ultima sarcină a rulat %1
+An alert goes out after %1 minutes without any run.,O alertă pleacă după %1 minute fără nicio rulare.
+Open incidents,Incidente deschise
+Nothing needs attention.,Nimic nu cere atenție.
+since %1,din %1
+and %1 more,și încă %1
+"Slowest jobs, last 24 hours","Cele mai lente sarcini, ultimele 24 de ore"
+No finished run in the last 24 hours.,Nicio rulare terminată în ultimele 24 de ore.
+"%1 run(s), average","%1 rulări, în medie"
+Timeline,Axa de timp
+Time range,Interval de timp
+6 hours,6 ore
+24 hours,24 de ore
+7 days,7 zile
+Legend,Legendă
+No job ran in this period.,Nicio sarcină nu a rulat în această perioadă.
+now,acum
+"%1: %2, %3","%1: %2, %3"
+"Busiest jobs first, %1 of %2 shown. Times in the admin time zone.","Cele mai active sarcini primele, %1 din %2 afișate. Orele sunt în fusul orar al adminului."
+No feed module to show,Niciun modul de feed de afișat
+Feeds appear here when Amasty Feed or Magebees ProductFeed is installed and its switch is on.,Feed-urile apar aici când Amasty Feed sau Magebees ProductFeed este instalat și comutatorul lui este pornit.
+Open the Sources settings,Deschide setările Surse
+Feed source,Sursa feed-urilor
+%1 late,%1 întârziate
+Only feeds in use,Doar feed-urile folosite
+"Show all, %1 hidden","Arată toate, %1 ascunse"
+Feed,Feed
+Store,Magazin
+Last generated,Ultima generare
+State,Stare
+This source has no feed yet.,Această sursă nu are încă niciun feed.
+No feed is in use. Show all to see the hidden ones.,Niciun feed nu este folosit. Arată toate ca să le vezi pe cele ascunse.
+expected by %1,așteptat până la %1
+SMCstylus modules are hidden,Modulele SMCstylus sunt ascunse
+"Turn on ""Show SMCstylus Modules"" in the Sources settings to see their jobs and run reports here.",Pornește „Arată modulele SMCstylus” în setările Surse ca să vezi aici sarcinile și rapoartele lor de rulare.
+No SMCstylus job found,Nicio sarcină SMCstylus găsită
+No enabled SMCstylus module has a cron job yet.,Niciun modul SMCstylus activ nu are încă o sarcină cron.
+%1 open incident(s),%1 incidente deschise
+No problem,Fără probleme
+last run %1,ultima rulare %1
+Latest runs,Ultimele rulări
+No run report yet.,Niciun raport de rulare încă.
+When,Când
+Claimed,Preluate
+Processed,Procesate
+Failed,Eșuate
+Stopped by,Oprit de
+Seconds,Secunde
+Runs are grouped in %1-minute blocks.,Cursele sunt grupate în blocuri de %1 minute.
+[Cron Manager] %1 recovered on %2,[Cron Manager] %1 reluate pe %2
+[Cron Manager] %1 problems on %2,[Cron Manager] %1 probleme pe %2
+%1 problems are back to normal.,%1 probleme au revenit la normal.
+%1 new problems.,%1 probleme noi.
+Enable the job first: Magento skips pending rows of a disabled job.,Activează întâi sarcina: Magento sare peste rândurile în așteptare ale unei sarcini dezactivate.
+This job has no schedule and cannot be run from here.,Această sarcină nu are programare și nu poate fi rulată de aici.
+Invalid cron expression: %1,Expresie cron invalidă: %1
+Unknown cron job: %1,Sarcină cron necunoscută: %1
+Daily at %1 %2,Zilnic la %1 %2
+Sun,Dum
+Mon,Lun
+Tue,Mar
+Wed,Mie
+Thu,Joi
+Fri,Vin
+Sat,Sâm
+%1 at %2 %3,%1 la %2 %3
+"SMCstylus Tools > Cron Manager > Overview is the first page to open. The top card says whether cron is running (""Cron OK"" or ""stopped for X minutes""), when a job last started, how many problems are open and which jobs were the slowest in the last 24 hours.","SMCstylus Tools > Cron Manager > Overview este prima pagină de deschis. Cardul de sus spune dacă cron-ul merge („Cron OK” sau „oprit de X minute”), când a pornit ultima sarcină, câte probleme sunt deschise și care au fost cele mai lente sarcini în ultimele 24 de ore."
+"Below it a timeline shows one row per job and one bar per run, coloured by status: success, error, missed and running. Switch between the last 6 hours, 24 hours and 7 days. Overlapping bars and long bars show which jobs compete for the same time.","Sub el, o axă de timp arată un rând per sarcină și o bară per rulare, colorată după stare: reușită, eroare, ratată și în curs. Poți alege ultimele 6 ore, 24 de ore sau 7 zile. Barele suprapuse și cele lungi arată ce sarcini se bat pe același interval."
+"Every job in the cron configuration of Magento and of all modules: group, code, class, schedule, next run, last run and its status, average duration and success rate over 7 days. Filter by module, group, status or ""only with problems"".","Toate sarcinile din configurația cron a Magento și a tuturor modulelor: grupă, cod, clasă, programare, următoarea rulare, ultima rulare cu starea ei, durata medie și rata de succes pe 7 zile. Filtrează după modul, grupă, stare sau „doar cu probleme”."
+"Run now: queues the job for the next cron run, within a minute. It runs under the usual Magento locks, outside the web request, so it cannot time out the page.","Run now: pune sarcina la coadă pentru următoarea rulare de cron, în cel mult un minut. Rulează cu lock-urile obișnuite ale Magento, în afara cererii web, deci pagina nu poate expira."
+"Disable / Enable: a disabled job is left out of the cron configuration and no longer runs. Its waiting rows are removed, because Magento would otherwise leave them waiting forever. Run now is off for a disabled job: enable it first.","Disable / Enable: o sarcină dezactivată e scoasă din configurația cron și nu mai rulează. Rândurile ei în așteptare se șterg, fiindcă altfel Magento le-ar lăsa să aștepte la nesfârșit. Run now e oprit pe o sarcină dezactivată: activeaz-o întâi."
+"Change schedule: a new cron expression, checked before it is saved, with a preview of the next 5 runs. Reset goes back to the schedule written by the module.","Change schedule: o expresie cron nouă, verificată înainte de salvare, cu previzualizarea următoarelor 5 rulări. Reset revine la programarea scrisă de modul."
+"Indexers, the message queue consumers, quote cleanup, the newsletter queue and the cron history cleanup ask for one more confirmation before they are disabled or changed. They are not blocked.","Indexerii, consumatorii cozii de mesaje, curățarea coșurilor, coada de newsletter și curățarea istoricului de cron cer o confirmare în plus înainte de a fi dezactivați sau modificați. Nu sunt blocați."
+"Every run recorded by Magento in the cron_schedule table, with filters by job, status and period, the full error message and delete in bulk. A run that is still ""running"" long after it should have ended can be released with Mark as failed. Magento itself keeps the table tidy; the cleanup times are in System > Cron (Scheduled Tasks).","Fiecare rulare înregistrată de Magento în tabelul cron_schedule, cu filtre după sarcină, stare și perioadă, mesajul de eroare complet și ștergere în masă. O rulare rămasă „running” mult după ce trebuia să se termine se poate elibera cu Mark as failed. Magento își curăță singur tabelul; timpii de curățare sunt în System > Cron (Scheduled Tasks)."
+"One tab for each product feed module installed and switched on in the settings. A feed is Used (scheduled and generated on time), Late (scheduled, but not generated after its last scheduled time plus 2 hours), Manual (no schedule, generated in the last 30 days) or Unused (no schedule and not generated for more than 30 days). The page shows the used feeds first; a switch shows all.","Un tab pentru fiecare modul de feed-uri instalat și pornit în setări. Un feed e Folosit (programat și generat la timp), Întârziat (programat, dar negenerat după ultimul moment programat plus 2 ore), Manual (fără programare, generat în ultimele 30 de zile) sau Nefolosit (fără programare și negenerat de peste 30 de zile). Pagina arată întâi feed-urile folosite; un comutator le arată pe toate."
+"""Used"" means scheduled and generated. Who downloads a feed from outside (Google, Facebook) cannot be seen from Magento; the web server logs show that.","„Folosit” înseamnă programat și generat. Cine descarcă un feed din exterior (Google, Facebook) nu se vede din Magento; se vede în logurile serverului web."
+"A card for each active SMCstylus module that has cron jobs or run reports: its jobs with schedule, last run and status, the latest run reports (taken, processed, failed, why the run stopped, duration) and its open problems. A run that ends as a success while some items failed is visible here.","Un card pentru fiecare modul SMCstylus activ care are sarcini cron sau rapoarte de rulare: sarcinile lui cu programare, ultima rulare și stare, ultimele rapoarte de rulare (luate, procesate, eșuate, de ce s-a oprit rularea, durata) și problemele lui deschise. O rulare încheiată cu succes în care unele elemente au eșuat se vede aici."
+6. Alerts,6. Alerte
+"Each problem sends one email when it starts and one when it is over, never one per minute. When several problems start together they come in a single email. Every threshold is in Stores > Configuration > SMCstylus > Cron Manager > Alerts.","Fiecare problemă trimite un email când începe și unul când s-a terminat, niciodată unul pe minut. Când mai multe probleme încep împreună, vin într-un singur email. Fiecare prag e în Stores > Configuration > SMCstylus > Cron Manager > Alerts."
+Problem,Problemă
+"When it opens (default values, set in the settings)","Când se deschide (valori implicite, se schimbă în setări)"
+No job has started for 15 minutes.,Nicio sarcină nu a pornit de 15 minute.
+The last 3 runs of the same job all ended in an error.,Ultimele 3 rulări ale aceleiași sarcini s-au încheiat cu eroare.
+"A run has been ""running"" for more than 60 minutes.",O rulare e „running” de mai mult de 60 de minute.
+5 or more runs were missed within the last hour.,5 sau mai multe rulări ratate în ultima oră.
+The last 3 run reports of the job all have failed items.,Ultimele 3 rapoarte de rulare ale sarcinii au elemente eșuate.
+A scheduled feed was not generated within 2 hours of its scheduled time.,Un feed programat nu a fost generat în 2 ore de la momentul programat.
+"A problem closes by itself when its cause is gone, with a ""recovered"" email. Jobs can be left out of the alerts in the settings, one code per line. An optional daily digest lists the problems still open and arrives with the first cron run after 08:00.","O problemă se închide singură când dispare cauza, cu un email „recuperat”. Sarcinile pot fi scoase din alerte în setări, un cod pe linie. Un rezumat zilnic opțional listează problemele încă deschise și vine la prima rulare de cron după ora 08:00."
+"Alerts go to the addresses in Recipients; when it is empty, nothing is sent. Set the recipients before turning the module on. The first time it is turned on, one email may list problems that already exist.","Alertele merg la adresele din Recipients; dacă este gol, nu se trimite nimic. Setează destinatarii înainte de a porni modulul. La prima pornire, un email poate lista probleme deja existente."
+7. When cron itself stops,7. Când se oprește chiar cron-ul
+"A cron job cannot report that cron is dead, so the module watches in three independent ways:","O sarcină cron nu poate anunța că cron-ul e mort, așa că modulul veghează în trei moduri independente:"
+"From the storefront: while visitors browse, at most once every 10 minutes (setting), the last start of any job is read. If it is older than the threshold, the problem opens and the email is sent after the page has been delivered, so the visitor never waits for the mail server. Admin, API and CLI requests do nothing.","Din magazin: cât timp vizitatorii navighează, cel mult o dată la 10 minute (setare), se citește ultima pornire a oricărei sarcini. Dacă e mai veche decât pragul, problema se deschide, iar emailul se trimite după ce pagina a fost livrată, deci vizitatorul nu așteaptă serverul de email. Cererile din admin, API și CLI nu fac nimic."
+In the admin: a red system message on every page for as long as the problem is open.,În admin: un mesaj de sistem roșu pe fiecare pagină cât timp problema e deschisă.
+"From outside: the health URL, for a monitor such as UptimeRobot.","Din exterior: URL-ul de sănătate, pentru un monitor precum UptimeRobot."
+"The health URL is /smccron/health/check?token=YOUR_TOKEN on the store. It answers 200 when cron runs and 503 when it stopped, with a short JSON (ok, last_executed_at, open_incidents), and it is never cached. Without a token in the settings the URL answers 404 for everyone; a wrong token also gets 404.","URL-ul de sănătate este /smccron/health/check?token=TOKENUL_TAU pe magazin. Răspunde 200 când cron-ul merge și 503 când s-a oprit, cu un JSON scurt (ok, last_executed_at, open_incidents), și nu e niciodată pus în cache. Fără token în setări, URL-ul răspunde 404 oricui; un token greșit primește tot 404."
+"The storefront check needs visitors, and the health URL needs a monitor. A shop nobody visits and nobody monitors can only be caught by the admin message.","Verificarea din magazin are nevoie de vizitatori, iar URL-ul de sănătate are nevoie de un monitor. Un magazin pe care nu-l vizitează și nu-l monitorizează nimeni poate fi prins doar de mesajul din admin."
+8. Settings,8. Setări
+General: Enabled turns off all checks and emails; the screens stay available.,General: Enabled oprește toate verificările și emailurile; ecranele rămân disponibile.
+"Alerts: recipients, sender, email template, the thresholds above, jobs left out and the daily digest.","Alerts: destinatari, expeditor, șablon de email, pragurile de mai sus, sarcinile scoase și rezumatul zilnic."
+"Check from the Storefront: on or off, and how often.","Check from the Storefront: pornit sau oprit, și cât de des."
+Health URL: the token. Use a long random value.,Health URL: token-ul. Folosește o valoare lungă și aleatoare.
+Sources: switches for the Feeds tabs and for the SMCstylus page. A switch set to No also stops the alerts of that source.,Sources: comutatoare pentru tab-urile Feeds și pentru pagina SMCstylus. Un comutator pe No oprește și alertele sursei respective.
+Retention: how long the run reports are kept (30 days). The history of runs follows the Magento cron settings.,Retention: cât timp se păstrează rapoartele de rulare (30 de zile). Istoricul rulărilor urmează setările de cron ale Magento.
+9. Other modules,9. Alte module
+The module needs none of them and changes none of them; the tabs appear only when the other module is active.,Modulul nu are nevoie de niciunul și nu modifică niciunul; tab-urile apar doar când celălalt modul e activ.
+"Amasty Feed: read from its own tables (feeds, schedules, last generation). Each finished generation is noted through its ""amfeed_export_end"" event, which also closes a late-feed problem.","Amasty Feed: citit din tabelele lui (feed-uri, programări, ultima generare). Fiecare generare terminată e notată prin evenimentul lui „amfeed_export_end”, care închide și o problemă de feed întârziat."
+"Magebees ProductFeed: read from its feed table (schedule and last generation). It sends no event, so only the reading applies.","Magebees ProductFeed: citit din tabelul lui de feed-uri (programare și ultima generare). Nu trimite niciun eveniment, deci se aplică doar citirea."
+"SMCstylus modules: a module that processes items in batches through MainCore's BoundedRun is reported automatically, under the job code it passes as the last argument (by default the name of its lock). Any other module can report a run itself by dispatching the ""smcstylus_job_run_after"" event with job_code and summary (claimed, processed, failed, stoppedBy, seconds).","Module SMCstylus: un modul care procesează elemente în loturi prin BoundedRun din MainCore e raportat automat, sub codul de sarcină pe care îl dă ca ultim argument (implicit numele lock-ului). Orice alt modul poate raporta singur o rulare trimițând evenimentul „smcstylus_job_run_after” cu job_code și summary (claimed, processed, failed, stoppedBy, seconds)."
+10. What it does not do,10. Ce nu face
+It does not replace the cron entry of the server and never edits the crontab.,Nu înlocuiește intrarea cron a serverului și nu editează niciodată crontab-ul.
+It does not manage the message queue consumers.,Nu administrează consumatorii cozii de mesaje.
+It does not generate feeds; that stays with the feed module.,Nu generează feed-uri; asta rămâne în sarcina modulului de feed.
+It does not count who downloads a feed.,Nu numără cine descarcă un feed.
+It does not delete data of other modules.,Nu șterge date ale altor module.
+"""%1"" is a critical job: confirm twice to disable it.",„%1” este o sarcină critică: confirmă de două ori pentru a o dezactiva.
+The action failed. See the Cron Manager log.,Acțiunea a eșuat. Vezi jurnalul Cron Manager.
+"No alert recipients are set, so no email is sent. Add them under Stores > Configuration > SMCstylus > Cron Manager > Alerts > Recipients.","Nu sunt setați destinatari pentru alerte, deci nu se trimite niciun email. Adaugă-i la Stores > Configuration > SMCstylus > Cron Manager > Alerts > Recipients."

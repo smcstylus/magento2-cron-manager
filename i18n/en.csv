@@ -1,0 +1,290 @@
+What it does,What it does
+See every cron job,See every cron job
+"The jobs of all modules with their schedule, last run and success rate, and a timeline of the last hours.","The jobs of all modules with their schedule, last run and success rate, and a timeline of the last hours."
+Know when cron stops,Know when cron stops
+"Alerts by email when cron stops, a job keeps failing, hangs or is missed.","Alerts by email when cron stops, a job keeps failing, hangs or is missed."
+Control the jobs,Control the jobs
+"Run a job now, disable it or change its schedule, without touching the module that owns it.","Run a job now, disable it or change its schedule, without touching the module that owns it."
+1. Overview,1. Overview
+2. Jobs,2. Jobs
+3. History,3. History
+4. Feeds,4. Feeds
+5. SMCstylus modules,5. SMCstylus modules
+success %1 min,success %1 min
+failure %1 min,failure %1 min
+System > Cron (Scheduled Tasks),System > Cron (Scheduled Tasks)
+SMCstylus Cron Manager - About,SMCstylus Cron Manager - About
+SMCstylus Cron Manager - Help,SMCstylus Cron Manager - Help
+Cron Manager,Cron Manager
+General,General
+Enabled,Enabled
+Turns off alerts and the checks of the module. The screens stay available.,Turns off alerts and the checks of the module. The screens stay available.
+Cron history,Cron history
+"How long Magento keeps the rows of cron_schedule, per cron group.","How long Magento keeps the rows of cron_schedule, per cron group."
+Alerts,Alerts
+Recipients,Recipients
+Email addresses separated by commas. Alerts are sent only when at least one valid address is set.,Email addresses separated by commas. Alerts are sent only when at least one valid address is set.
+Sender,Sender
+Email Template,Email Template
+Cron Stopped After (minutes),Cron Stopped After (minutes)
+No job has run for this long.,No job has run for this long.
+Job Failing After (runs in a row),Job Failing After (runs in a row)
+Job Stuck After (minutes),Job Stuck After (minutes)
+A job still running after this long.,A job still running after this long.
+Missed Runs per Hour,Missed Runs per Hour
+Alert when a job misses this many runs within an hour.,Alert when a job misses this many runs within an hour.
+Jobs Left Out of Alerts,Jobs Left Out of Alerts
+One job code per line.,One job code per line.
+Daily Digest,Daily Digest
+One email a day with the open incidents and the slowest jobs.,One email a day with the open incidents and the slowest jobs.
+Check from the Storefront,Check from the Storefront
+"Cron cannot report that it has stopped, so the storefront checks it while visitors browse.","Cron cannot report that it has stopped, so the storefront checks it while visitors browse."
+Check Every (minutes),Check Every (minutes)
+Health URL,Health URL
+Token,Token
+For an outside monitor. Empty: the URL is off.,For an outside monitor. Empty: the URL is off.
+Sources,Sources
+Show Amasty Feed,Show Amasty Feed
+No: hides the tab and stops the stale feed alerts of this source.,No: hides the tab and stops the stale feed alerts of this source.
+Show Magebees ProductFeed,Show Magebees ProductFeed
+Show SMCstylus Modules,Show SMCstylus Modules
+Retention,Retention
+Keep Run Reports (days),Keep Run Reports (days)
+Overview,Overview
+Jobs,Jobs
+History,History
+Feeds,Feeds
+SMCstylus,SMCstylus
+Configuration,Configuration
+Help,Help
+About,About
+SMCstylus Modules,SMCstylus Modules
+View Cron Status,View Cron Status
+"Run, Disable and Reschedule Jobs","Run, Disable and Reschedule Jobs"
+About Page,About Page
+"One email per problem when it starts and one ""recovered"" email when it is over, plus an optional daily digest of what is still open.","One email per problem when it starts and one ""recovered"" email when it is over, plus an optional daily digest of what is still open."
+Cron Manager: %1 open incident(s),Cron Manager: %1 open incident(s)
+%1 incident(s) are still open.,%1 incident(s) are still open.
+Recovered: %1,Recovered: %1
+Cron alert: %1,Cron alert: %1
+%1 is back to normal.,%1 is back to normal.
+Resolved,Resolved
+Open,Open
+Cron,Cron
+Cron has stopped,Cron has stopped
+Job keeps failing,Job keeps failing
+Job is stuck,Job is stuck
+Job misses its schedule,Job misses its schedule
+Job fails on some items,Job fails on some items
+Feed is late,Feed is late
+"No cron job has run for a while, so nothing scheduled is running.","No cron job has run for a while, so nothing scheduled is running."
+The last runs of %1 all ended in an error.,The last runs of %1 all ended in an error.
+%1 has been running far longer than it should.,%1 has been running far longer than it should.
+%1 has missed several scheduled runs in the last hour.,%1 has missed several scheduled runs in the last hour.
+"The runs of %1 finish, but some items fail every time.","The runs of %1 finish, but some items fail every time."
+The feed %1 was not generated on time.,The feed %1 was not generated on time.
+Status,Status
+Since,Since
+Details,Details
+Open the Jobs page,Open the Jobs page
+No job has run since the module was installed.,No job has run since the module was installed.
+The last job ran %1 minutes ago.,The last job ran %1 minutes ago.
+"Cron has stopped. %1 <a href=""%2"">Open Cron Manager</a>","Cron has stopped. %1 <a href=""%2"">Open Cron Manager</a>"
+Delete,Delete
+Mark as failed,Mark as failed
+Delete Rows,Delete Rows
+Delete the selected history rows?,Delete the selected history rows?
+Mark as Failed,Mark as Failed
+Mark the selected running rows as failed? Rows in any other state are left alone.,Mark the selected running rows as failed? Rows in any other state are left alone.
+ID,ID
+Job,Job
+Messages,Messages
+Created,Created
+Scheduled,Scheduled
+Executed,Executed
+Finished,Finished
+Duration (s),Duration (s)
+Pending,Pending
+Running,Running
+Success,Success
+Missed,Missed
+Error,Error
+Never,Never
+Disabled,Disabled
+Cron History,Cron History
+Cron Jobs,Cron Jobs
+%1 history row(s) deleted.,%1 history row(s) deleted.
+%1 of %2 selected row(s) were running and are now marked as failed.,%1 of %2 selected row(s) were running and are now marked as failed.
+"""%1"" is queued: the next cron run (within a minute) picks it up.","""%1"" is queued: the next cron run (within a minute) picks it up."
+"""%1"" is disabled and its pending runs were removed.","""%1"" is disabled and its pending runs were removed."
+"""%1"" is enabled.","""%1"" is enabled."
+"""%1"" is back on the schedule of its module.","""%1"" is back on the schedule of its module."
+"""%1"" is rescheduled to ""%2"".","""%1"" is rescheduled to ""%2""."
+All modules,All modules
+All groups,All groups
+Any status,Any status
+Only with problems,Only with problems
+Filter,Filter
+Reset filters,Reset filters
+%1 job(s),%1 job(s)
+No job matches the filters.,No job matches the filters.
+Schedule,Schedule
+Next run,Next run
+Last run,Last run
+Avg (s),Avg (s)
+Success 7d,Success 7d
+Actions,Actions
+Overridden,Overridden
+Module default: %1,Module default: %1
+Run now,Run now
+Enable first,Enable first
+Enable,Enable
+Disable,Disable
+"Disable ""%1""? Its pending runs are removed.","Disable ""%1""? Its pending runs are removed."
+"""%1"" is a critical Magento job. Really disable it?","""%1"" is a critical Magento job. Really disable it?"
+Cron expression,Cron expression
+Reschedule,Reschedule
+Reset,Reset
+Invalid cron expression,Invalid cron expression
+No run within the next 31 days,No run within the next 31 days
+Next runs,Next runs
+On schedule,On schedule
+Late,Late
+Manual,Manual
+Unused,Unused
+just now,just now
+%1 min ago,%1 min ago
+%1 h ago,%1 h ago
+%1 days ago,%1 days ago
+Cron stopped,Cron stopped
+Job failing,Job failing
+Job stuck,Job stuck
+Job missed,Job missed
+Job partial,Job partial
+Feed stale,Feed stale
+Cron Feeds,Cron Feeds
+SMCstylus Cron Jobs,SMCstylus Cron Jobs
+Cron Overview,Cron Overview
+No job has run yet,No job has run yet
+Cron is running,Cron is running
+Cron seems to be stopped,Cron seems to be stopped
+Waiting,Waiting
+OK,OK
+Stopped,Stopped
+Last job ran %1,Last job ran %1
+An alert goes out after %1 minutes without any run.,An alert goes out after %1 minutes without any run.
+Open incidents,Open incidents
+Nothing needs attention.,Nothing needs attention.
+since %1,since %1
+and %1 more,and %1 more
+"Slowest jobs, last 24 hours","Slowest jobs, last 24 hours"
+No finished run in the last 24 hours.,No finished run in the last 24 hours.
+"%1 run(s), average","%1 run(s), average"
+Timeline,Timeline
+Time range,Time range
+6 hours,6 hours
+24 hours,24 hours
+7 days,7 days
+Legend,Legend
+No job ran in this period.,No job ran in this period.
+now,now
+"%1: %2, %3","%1: %2, %3"
+"Busiest jobs first, %1 of %2 shown. Times in the admin time zone.","Busiest jobs first, %1 of %2 shown. Times in the admin time zone."
+No feed module to show,No feed module to show
+Feeds appear here when Amasty Feed or Magebees ProductFeed is installed and its switch is on.,Feeds appear here when Amasty Feed or Magebees ProductFeed is installed and its switch is on.
+Open the Sources settings,Open the Sources settings
+Feed source,Feed source
+%1 late,%1 late
+Only feeds in use,Only feeds in use
+"Show all, %1 hidden","Show all, %1 hidden"
+Feed,Feed
+Store,Store
+Last generated,Last generated
+State,State
+This source has no feed yet.,This source has no feed yet.
+No feed is in use. Show all to see the hidden ones.,No feed is in use. Show all to see the hidden ones.
+expected by %1,expected by %1
+SMCstylus modules are hidden,SMCstylus modules are hidden
+"Turn on ""Show SMCstylus Modules"" in the Sources settings to see their jobs and run reports here.","Turn on ""Show SMCstylus Modules"" in the Sources settings to see their jobs and run reports here."
+No SMCstylus job found,No SMCstylus job found
+No enabled SMCstylus module has a cron job yet.,No enabled SMCstylus module has a cron job yet.
+%1 open incident(s),%1 open incident(s)
+No problem,No problem
+last run %1,last run %1
+Latest runs,Latest runs
+No run report yet.,No run report yet.
+When,When
+Claimed,Claimed
+Processed,Processed
+Failed,Failed
+Stopped by,Stopped by
+Seconds,Seconds
+Runs are grouped in %1-minute blocks.,Runs are grouped in %1-minute blocks.
+[Cron Manager] %1 recovered on %2,[Cron Manager] %1 recovered on %2
+[Cron Manager] %1 problems on %2,[Cron Manager] %1 problems on %2
+%1 problems are back to normal.,%1 problems are back to normal.
+%1 new problems.,%1 new problems.
+Enable the job first: Magento skips pending rows of a disabled job.,Enable the job first: Magento skips pending rows of a disabled job.
+This job has no schedule and cannot be run from here.,This job has no schedule and cannot be run from here.
+Invalid cron expression: %1,Invalid cron expression: %1
+Unknown cron job: %1,Unknown cron job: %1
+Daily at %1 %2,Daily at %1 %2
+Sun,Sun
+Mon,Mon
+Tue,Tue
+Wed,Wed
+Thu,Thu
+Fri,Fri
+Sat,Sat
+%1 at %2 %3,%1 at %2 %3
+"SMCstylus Tools > Cron Manager > Overview is the first page to open. The top card says whether cron is running (""Cron OK"" or ""stopped for X minutes""), when a job last started, how many problems are open and which jobs were the slowest in the last 24 hours.","SMCstylus Tools > Cron Manager > Overview is the first page to open. The top card says whether cron is running (""Cron OK"" or ""stopped for X minutes""), when a job last started, how many problems are open and which jobs were the slowest in the last 24 hours."
+"Below it a timeline shows one row per job and one bar per run, coloured by status: success, error, missed and running. Switch between the last 6 hours, 24 hours and 7 days. Overlapping bars and long bars show which jobs compete for the same time.","Below it a timeline shows one row per job and one bar per run, coloured by status: success, error, missed and running. Switch between the last 6 hours, 24 hours and 7 days. Overlapping bars and long bars show which jobs compete for the same time."
+"Every job in the cron configuration of Magento and of all modules: group, code, class, schedule, next run, last run and its status, average duration and success rate over 7 days. Filter by module, group, status or ""only with problems"".","Every job in the cron configuration of Magento and of all modules: group, code, class, schedule, next run, last run and its status, average duration and success rate over 7 days. Filter by module, group, status or ""only with problems""."
+"Run now: queues the job for the next cron run, within a minute. It runs under the usual Magento locks, outside the web request, so it cannot time out the page.","Run now: queues the job for the next cron run, within a minute. It runs under the usual Magento locks, outside the web request, so it cannot time out the page."
+"Disable / Enable: a disabled job is left out of the cron configuration and no longer runs. Its waiting rows are removed, because Magento would otherwise leave them waiting forever. Run now is off for a disabled job: enable it first.","Disable / Enable: a disabled job is left out of the cron configuration and no longer runs. Its waiting rows are removed, because Magento would otherwise leave them waiting forever. Run now is off for a disabled job: enable it first."
+"Change schedule: a new cron expression, checked before it is saved, with a preview of the next 5 runs. Reset goes back to the schedule written by the module.","Change schedule: a new cron expression, checked before it is saved, with a preview of the next 5 runs. Reset goes back to the schedule written by the module."
+"Indexers, the message queue consumers, quote cleanup, the newsletter queue and the cron history cleanup ask for one more confirmation before they are disabled or changed. They are not blocked.","Indexers, the message queue consumers, quote cleanup, the newsletter queue and the cron history cleanup ask for one more confirmation before they are disabled or changed. They are not blocked."
+"Every run recorded by Magento in the cron_schedule table, with filters by job, status and period, the full error message and delete in bulk. A run that is still ""running"" long after it should have ended can be released with Mark as failed. Magento itself keeps the table tidy; the cleanup times are in System > Cron (Scheduled Tasks).","Every run recorded by Magento in the cron_schedule table, with filters by job, status and period, the full error message and delete in bulk. A run that is still ""running"" long after it should have ended can be released with Mark as failed. Magento itself keeps the table tidy; the cleanup times are in System > Cron (Scheduled Tasks)."
+"One tab for each product feed module installed and switched on in the settings. A feed is Used (scheduled and generated on time), Late (scheduled, but not generated after its last scheduled time plus 2 hours), Manual (no schedule, generated in the last 30 days) or Unused (no schedule and not generated for more than 30 days). The page shows the used feeds first; a switch shows all.","One tab for each product feed module installed and switched on in the settings. A feed is Used (scheduled and generated on time), Late (scheduled, but not generated after its last scheduled time plus 2 hours), Manual (no schedule, generated in the last 30 days) or Unused (no schedule and not generated for more than 30 days). The page shows the used feeds first; a switch shows all."
+"""Used"" means scheduled and generated. Who downloads a feed from outside (Google, Facebook) cannot be seen from Magento; the web server logs show that.","""Used"" means scheduled and generated. Who downloads a feed from outside (Google, Facebook) cannot be seen from Magento; the web server logs show that."
+"A card for each active SMCstylus module that has cron jobs or run reports: its jobs with schedule, last run and status, the latest run reports (taken, processed, failed, why the run stopped, duration) and its open problems. A run that ends as a success while some items failed is visible here.","A card for each active SMCstylus module that has cron jobs or run reports: its jobs with schedule, last run and status, the latest run reports (taken, processed, failed, why the run stopped, duration) and its open problems. A run that ends as a success while some items failed is visible here."
+6. Alerts,6. Alerts
+"Each problem sends one email when it starts and one when it is over, never one per minute. When several problems start together they come in a single email. Every threshold is in Stores > Configuration > SMCstylus > Cron Manager > Alerts.","Each problem sends one email when it starts and one when it is over, never one per minute. When several problems start together they come in a single email. Every threshold is in Stores > Configuration > SMCstylus > Cron Manager > Alerts."
+Problem,Problem
+"When it opens (default values, set in the settings)","When it opens (default values, set in the settings)"
+No job has started for 15 minutes.,No job has started for 15 minutes.
+The last 3 runs of the same job all ended in an error.,The last 3 runs of the same job all ended in an error.
+"A run has been ""running"" for more than 60 minutes.","A run has been ""running"" for more than 60 minutes."
+5 or more runs were missed within the last hour.,5 or more runs were missed within the last hour.
+The last 3 run reports of the job all have failed items.,The last 3 run reports of the job all have failed items.
+A scheduled feed was not generated within 2 hours of its scheduled time.,A scheduled feed was not generated within 2 hours of its scheduled time.
+"A problem closes by itself when its cause is gone, with a ""recovered"" email. Jobs can be left out of the alerts in the settings, one code per line. An optional daily digest lists the problems still open and arrives with the first cron run after 08:00.","A problem closes by itself when its cause is gone, with a ""recovered"" email. Jobs can be left out of the alerts in the settings, one code per line. An optional daily digest lists the problems still open and arrives with the first cron run after 08:00."
+"Alerts go to the addresses in Recipients; when it is empty, nothing is sent. Set the recipients before turning the module on. The first time it is turned on, one email may list problems that already exist.","Alerts go to the addresses in Recipients; when it is empty, nothing is sent. Set the recipients before turning the module on. The first time it is turned on, one email may list problems that already exist."
+7. When cron itself stops,7. When cron itself stops
+"A cron job cannot report that cron is dead, so the module watches in three independent ways:","A cron job cannot report that cron is dead, so the module watches in three independent ways:"
+"From the storefront: while visitors browse, at most once every 10 minutes (setting), the last start of any job is read. If it is older than the threshold, the problem opens and the email is sent after the page has been delivered, so the visitor never waits for the mail server. Admin, API and CLI requests do nothing.","From the storefront: while visitors browse, at most once every 10 minutes (setting), the last start of any job is read. If it is older than the threshold, the problem opens and the email is sent after the page has been delivered, so the visitor never waits for the mail server. Admin, API and CLI requests do nothing."
+In the admin: a red system message on every page for as long as the problem is open.,In the admin: a red system message on every page for as long as the problem is open.
+"From outside: the health URL, for a monitor such as UptimeRobot.","From outside: the health URL, for a monitor such as UptimeRobot."
+"The health URL is /smccron/health/check?token=YOUR_TOKEN on the store. It answers 200 when cron runs and 503 when it stopped, with a short JSON (ok, last_executed_at, open_incidents), and it is never cached. Without a token in the settings the URL answers 404 for everyone; a wrong token also gets 404.","The health URL is /smccron/health/check?token=YOUR_TOKEN on the store. It answers 200 when cron runs and 503 when it stopped, with a short JSON (ok, last_executed_at, open_incidents), and it is never cached. Without a token in the settings the URL answers 404 for everyone; a wrong token also gets 404."
+"The storefront check needs visitors, and the health URL needs a monitor. A shop nobody visits and nobody monitors can only be caught by the admin message.","The storefront check needs visitors, and the health URL needs a monitor. A shop nobody visits and nobody monitors can only be caught by the admin message."
+8. Settings,8. Settings
+General: Enabled turns off all checks and emails; the screens stay available.,General: Enabled turns off all checks and emails; the screens stay available.
+"Alerts: recipients, sender, email template, the thresholds above, jobs left out and the daily digest.","Alerts: recipients, sender, email template, the thresholds above, jobs left out and the daily digest."
+"Check from the Storefront: on or off, and how often.","Check from the Storefront: on or off, and how often."
+Health URL: the token. Use a long random value.,Health URL: the token. Use a long random value.
+Sources: switches for the Feeds tabs and for the SMCstylus page. A switch set to No also stops the alerts of that source.,Sources: switches for the Feeds tabs and for the SMCstylus page. A switch set to No also stops the alerts of that source.
+Retention: how long the run reports are kept (30 days). The history of runs follows the Magento cron settings.,Retention: how long the run reports are kept (30 days). The history of runs follows the Magento cron settings.
+9. Other modules,9. Other modules
+The module needs none of them and changes none of them; the tabs appear only when the other module is active.,The module needs none of them and changes none of them; the tabs appear only when the other module is active.
+"Amasty Feed: read from its own tables (feeds, schedules, last generation). Each finished generation is noted through its ""amfeed_export_end"" event, which also closes a late-feed problem.","Amasty Feed: read from its own tables (feeds, schedules, last generation). Each finished generation is noted through its ""amfeed_export_end"" event, which also closes a late-feed problem."
+"Magebees ProductFeed: read from its feed table (schedule and last generation). It sends no event, so only the reading applies.","Magebees ProductFeed: read from its feed table (schedule and last generation). It sends no event, so only the reading applies."
+"SMCstylus modules: a module that processes items in batches through MainCore's BoundedRun is reported automatically, under the job code it passes as the last argument (by default the name of its lock). Any other module can report a run itself by dispatching the ""smcstylus_job_run_after"" event with job_code and summary (claimed, processed, failed, stoppedBy, seconds).","SMCstylus modules: a module that processes items in batches through MainCore's BoundedRun is reported automatically, under the job code it passes as the last argument (by default the name of its lock). Any other module can report a run itself by dispatching the ""smcstylus_job_run_after"" event with job_code and summary (claimed, processed, failed, stoppedBy, seconds)."
+10. What it does not do,10. What it does not do
+It does not replace the cron entry of the server and never edits the crontab.,It does not replace the cron entry of the server and never edits the crontab.
+It does not manage the message queue consumers.,It does not manage the message queue consumers.
+It does not generate feeds; that stays with the feed module.,It does not generate feeds; that stays with the feed module.
+It does not count who downloads a feed.,It does not count who downloads a feed.
+It does not delete data of other modules.,It does not delete data of other modules.
+"""%1"" is a critical job: confirm twice to disable it.","""%1"" is a critical job: confirm twice to disable it."
+The action failed. See the Cron Manager log.,The action failed. See the Cron Manager log.
+"No alert recipients are set, so no email is sent. Add them under Stores > Configuration > SMCstylus > Cron Manager > Alerts > Recipients.","No alert recipients are set, so no email is sent. Add them under Stores > Configuration > SMCstylus > Cron Manager > Alerts > Recipients."

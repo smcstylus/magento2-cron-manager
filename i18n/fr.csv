@@ -1,0 +1,290 @@
+What it does,Ce que ça fait
+See every cron job,Voir chaque tâche cron
+"The jobs of all modules with their schedule, last run and success rate, and a timeline of the last hours.","Les tâches de tous les modules avec leur planification, leur dernière exécution et leur taux de réussite, et une chronologie des dernières heures."
+Know when cron stops,Savoir quand le cron s'arrête
+"Alerts by email when cron stops, a job keeps failing, hangs or is missed.","Alertes par e-mail quand le cron s'arrête, qu'une tâche échoue sans cesse, se bloque ou est manquée."
+Control the jobs,Contrôler les tâches
+"Run a job now, disable it or change its schedule, without touching the module that owns it.","Lancez une tâche tout de suite, désactivez-la ou changez sa planification, sans toucher au module qui la possède."
+1. Overview,1. Vue d'ensemble
+2. Jobs,2. Tâches
+3. History,3. Historique
+4. Feeds,4. Flux
+5. SMCstylus modules,5. Modules SMCstylus
+success %1 min,succès %1 min
+failure %1 min,échec %1 min
+System > Cron (Scheduled Tasks),Système > Cron (tâches planifiées)
+SMCstylus Cron Manager - About,SMCstylus Cron Manager - À propos
+SMCstylus Cron Manager - Help,SMCstylus Cron Manager - Aide
+Cron Manager,Cron Manager
+General,Général
+Enabled,Activé
+Turns off alerts and the checks of the module. The screens stay available.,Désactive les alertes et les vérifications du module. Les écrans restent disponibles.
+Cron history,Historique du cron
+"How long Magento keeps the rows of cron_schedule, per cron group.","Combien de temps Magento conserve les lignes de cron_schedule, par groupe cron."
+Alerts,Alertes
+Recipients,Destinataires
+Email addresses separated by commas. Alerts are sent only when at least one valid address is set.,Adresses e-mail séparées par des virgules. Les alertes ne sont envoyées que si au moins une adresse valide est définie.
+Sender,Expéditeur
+Email Template,Modèle d'e-mail
+Cron Stopped After (minutes),Cron arrêté après (minutes)
+No job has run for this long.,Aucune tâche ne s'est exécutée depuis ce délai.
+Job Failing After (runs in a row),Tâche en échec après (exécutions de suite)
+Job Stuck After (minutes),Tâche bloquée après (minutes)
+A job still running after this long.,Une tâche toujours en cours après ce délai.
+Missed Runs per Hour,Exécutions manquées par heure
+Alert when a job misses this many runs within an hour.,Alerte quand une tâche manque autant d'exécutions en une heure.
+Jobs Left Out of Alerts,Tâches exclues des alertes
+One job code per line.,Un code de tâche par ligne.
+Daily Digest,Résumé quotidien
+One email a day with the open incidents and the slowest jobs.,Un e-mail par jour avec les incidents ouverts et les tâches les plus lentes.
+Check from the Storefront,Vérification depuis la boutique
+"Cron cannot report that it has stopped, so the storefront checks it while visitors browse.",Le cron ne peut pas signaler qu'il s'est arrêté ; la boutique le vérifie donc pendant que les visiteurs naviguent.
+Check Every (minutes),Vérifier toutes les (minutes)
+Health URL,URL de santé
+Token,Jeton
+For an outside monitor. Empty: the URL is off.,Pour un moniteur externe. Vide : l'URL est désactivée.
+Sources,Sources
+Show Amasty Feed,Afficher Amasty Feed
+No: hides the tab and stops the stale feed alerts of this source.,Non : masque l'onglet et arrête les alertes de flux en retard de cette source.
+Show Magebees ProductFeed,Afficher Magebees ProductFeed
+Show SMCstylus Modules,Afficher les modules SMCstylus
+Retention,Conservation
+Keep Run Reports (days),Conserver les rapports d'exécution (jours)
+Overview,Vue d'ensemble
+Jobs,Tâches
+History,Historique
+Feeds,Flux
+SMCstylus,SMCstylus
+Configuration,Configuration
+Help,Aide
+About,À propos
+SMCstylus Modules,Modules SMCstylus
+View Cron Status,Voir l'état du cron
+"Run, Disable and Reschedule Jobs","Lancer, désactiver et replanifier des tâches"
+About Page,Page À propos
+"One email per problem when it starts and one ""recovered"" email when it is over, plus an optional daily digest of what is still open.","Un e-mail par problème à son début et un e-mail « rétabli » à sa fin, plus un résumé quotidien facultatif de ce qui reste ouvert."
+Cron Manager: %1 open incident(s),Cron Manager : %1 incident(s) ouvert(s)
+%1 incident(s) are still open.,%1 incident(s) sont encore ouverts.
+Recovered: %1,Rétabli : %1
+Cron alert: %1,Alerte cron : %1
+%1 is back to normal.,%1 fonctionne de nouveau normalement.
+Resolved,Résolu
+Open,Ouvert
+Cron,Cron
+Cron has stopped,Cron s'est arrêté
+Job keeps failing,La tâche échoue sans cesse
+Job is stuck,La tâche est bloquée
+Job misses its schedule,La tâche rate sa planification
+Job fails on some items,La tâche échoue sur certains éléments
+Feed is late,Le flux est en retard
+"No cron job has run for a while, so nothing scheduled is running.",Aucune tâche cron ne s'est exécutée depuis un moment : rien de planifié ne tourne.
+The last runs of %1 all ended in an error.,Les dernières exécutions de %1 se sont toutes terminées en erreur.
+%1 has been running far longer than it should.,%1 s'exécute depuis bien plus longtemps que prévu.
+%1 has missed several scheduled runs in the last hour.,%1 a manqué plusieurs exécutions planifiées durant la dernière heure.
+"The runs of %1 finish, but some items fail every time.","Les exécutions de %1 se terminent, mais certains éléments échouent à chaque fois."
+The feed %1 was not generated on time.,Le flux %1 n'a pas été généré à temps.
+Status,Statut
+Since,Depuis
+Details,Détails
+Open the Jobs page,Ouvrir la page Tâches
+No job has run since the module was installed.,Aucune tâche n'a été exécutée depuis l'installation du module.
+The last job ran %1 minutes ago.,La dernière tâche s'est exécutée il y a %1 minutes.
+"Cron has stopped. %1 <a href=""%2"">Open Cron Manager</a>","Cron s'est arrêté. %1 <a href=""%2"">Ouvrir Cron Manager</a>"
+Delete,Supprimer
+Mark as failed,Marquer comme échoué
+Delete Rows,Supprimer les lignes
+Delete the selected history rows?,Supprimer les lignes d'historique sélectionnées ?
+Mark as Failed,Marquer comme échoué
+Mark the selected running rows as failed? Rows in any other state are left alone.,Marquer comme échouées les lignes sélectionnées en cours d'exécution ? Les lignes dans un autre état restent inchangées.
+ID,ID
+Job,Tâche
+Messages,Messages
+Created,Créé
+Scheduled,Planifié
+Executed,Exécuté
+Finished,Terminé
+Duration (s),Durée (s)
+Pending,En attente
+Running,En cours
+Success,Succès
+Missed,Manqué
+Error,Erreur
+Never,Jamais
+Disabled,Désactivé
+Cron History,Historique cron
+Cron Jobs,Tâches cron
+%1 history row(s) deleted.,%1 ligne(s) d'historique supprimée(s).
+%1 of %2 selected row(s) were running and are now marked as failed.,%1 des %2 lignes sélectionnées étaient en cours et sont maintenant marquées comme échouées.
+"""%1"" is queued: the next cron run (within a minute) picks it up.",« %1 » est en file : la prochaine exécution cron (sous une minute) la prendra.
+"""%1"" is disabled and its pending runs were removed.",« %1 » est désactivée et ses exécutions en attente ont été supprimées.
+"""%1"" is enabled.",« %1 » est activée.
+"""%1"" is back on the schedule of its module.",« %1 » est revenue à la planification de son module.
+"""%1"" is rescheduled to ""%2"".",« %1 » est replanifiée sur « %2 ».
+All modules,Tous les modules
+All groups,Tous les groupes
+Any status,Tout statut
+Only with problems,Uniquement avec problèmes
+Filter,Filtrer
+Reset filters,Réinitialiser les filtres
+%1 job(s),%1 tâche(s)
+No job matches the filters.,Aucune tâche ne correspond aux filtres.
+Schedule,Planification
+Next run,Prochaine exécution
+Last run,Dernière exécution
+Avg (s),Moy. (s)
+Success 7d,Succès 7 j
+Actions,Actions
+Overridden,Remplacée
+Module default: %1,Valeur du module : %1
+Run now,Exécuter maintenant
+Enable first,Activer d'abord
+Enable,Activer
+Disable,Désactiver
+"Disable ""%1""? Its pending runs are removed.",Désactiver « %1 » ? Ses exécutions en attente sont supprimées.
+"""%1"" is a critical Magento job. Really disable it?",« %1 » est une tâche Magento critique. La désactiver vraiment ?
+Cron expression,Expression cron
+Reschedule,Replanifier
+Reset,Réinitialiser
+Invalid cron expression,Expression cron invalide
+No run within the next 31 days,Aucune exécution dans les 31 prochains jours
+Next runs,Prochaines exécutions
+On schedule,Dans les temps
+Late,En retard
+Manual,Manuel
+Unused,Inutilisé
+just now,à l'instant
+%1 min ago,il y a %1 min
+%1 h ago,il y a %1 h
+%1 days ago,il y a %1 jours
+Cron stopped,Cron arrêté
+Job failing,Tâche en échec
+Job stuck,Tâche bloquée
+Job missed,Tâche manquée
+Job partial,Tâche partielle
+Feed stale,Flux périmé
+Cron Feeds,Flux cron
+SMCstylus Cron Jobs,Tâches cron SMCstylus
+Cron Overview,Aperçu du cron
+No job has run yet,Aucune tâche n'a encore été exécutée
+Cron is running,Le cron fonctionne
+Cron seems to be stopped,Le cron semble arrêté
+Waiting,En attente
+OK,OK
+Stopped,Arrêté
+Last job ran %1,Dernière tâche exécutée %1
+An alert goes out after %1 minutes without any run.,Une alerte part après %1 minutes sans aucune exécution.
+Open incidents,Incidents ouverts
+Nothing needs attention.,Rien ne demande d'attention.
+since %1,depuis %1
+and %1 more,et %1 de plus
+"Slowest jobs, last 24 hours","Tâches les plus lentes, dernières 24 heures"
+No finished run in the last 24 hours.,Aucune exécution terminée au cours des dernières 24 heures.
+"%1 run(s), average","%1 exécution(s), en moyenne"
+Timeline,Chronologie
+Time range,Période
+6 hours,6 heures
+24 hours,24 heures
+7 days,7 jours
+Legend,Légende
+No job ran in this period.,Aucune tâche exécutée sur cette période.
+now,maintenant
+"%1: %2, %3","%1 : %2, %3"
+"Busiest jobs first, %1 of %2 shown. Times in the admin time zone.","Tâches les plus actives d'abord, %1 sur %2 affichées. Heures dans le fuseau horaire de l'admin."
+No feed module to show,Aucun module de flux à afficher
+Feeds appear here when Amasty Feed or Magebees ProductFeed is installed and its switch is on.,Les flux apparaissent ici lorsque Amasty Feed ou Magebees ProductFeed est installé et que son interrupteur est activé.
+Open the Sources settings,Ouvrir les réglages des Sources
+Feed source,Source des flux
+%1 late,%1 en retard
+Only feeds in use,Seulement les flux utilisés
+"Show all, %1 hidden","Tout afficher, %1 masqués"
+Feed,Flux
+Store,Boutique
+Last generated,Dernière génération
+State,État
+This source has no feed yet.,Cette source n'a pas encore de flux.
+No feed is in use. Show all to see the hidden ones.,Aucun flux n'est utilisé. Affichez tout pour voir les flux masqués.
+expected by %1,attendu avant %1
+SMCstylus modules are hidden,Les modules SMCstylus sont masqués
+"Turn on ""Show SMCstylus Modules"" in the Sources settings to see their jobs and run reports here.",Activez « Afficher les modules SMCstylus » dans les réglages des Sources pour voir ici leurs tâches et rapports d'exécution.
+No SMCstylus job found,Aucune tâche SMCstylus trouvée
+No enabled SMCstylus module has a cron job yet.,Aucun module SMCstylus actif n'a encore de tâche cron.
+%1 open incident(s),%1 incident(s) ouvert(s)
+No problem,Aucun problème
+last run %1,dernière exécution %1
+Latest runs,Dernières exécutions
+No run report yet.,Aucun rapport d'exécution pour l'instant.
+When,Quand
+Claimed,Pris en charge
+Processed,Traités
+Failed,Échoués
+Stopped by,Arrêté par
+Seconds,Secondes
+Runs are grouped in %1-minute blocks.,Les exécutions sont regroupées par blocs de %1 minutes.
+[Cron Manager] %1 recovered on %2,[Cron Manager] %1 résolus sur %2
+[Cron Manager] %1 problems on %2,[Cron Manager] %1 problèmes sur %2
+%1 problems are back to normal.,%1 problèmes sont redevenus normaux.
+%1 new problems.,%1 nouveaux problèmes.
+Enable the job first: Magento skips pending rows of a disabled job.,Activez d'abord la tâche : Magento ignore les lignes en attente d'une tâche désactivée.
+This job has no schedule and cannot be run from here.,Cette tâche n'a pas de planification et ne peut pas être lancée d'ici.
+Invalid cron expression: %1,Expression cron invalide : %1
+Unknown cron job: %1,Tâche cron inconnue : %1
+Daily at %1 %2,Tous les jours à %1 %2
+Sun,dim
+Mon,lun
+Tue,mar
+Wed,mer
+Thu,jeu
+Fri,ven
+Sat,sam
+%1 at %2 %3,%1 à %2 %3
+"SMCstylus Tools > Cron Manager > Overview is the first page to open. The top card says whether cron is running (""Cron OK"" or ""stopped for X minutes""), when a job last started, how many problems are open and which jobs were the slowest in the last 24 hours.","SMCstylus Tools > Cron Manager > Overview est la première page à ouvrir. La carte du haut indique si le cron tourne (« Cron OK » ou « arrêté depuis X minutes »), quand une tâche a démarré pour la dernière fois, combien de problèmes sont ouverts et quelles tâches ont été les plus lentes ces dernières 24 heures."
+"Below it a timeline shows one row per job and one bar per run, coloured by status: success, error, missed and running. Switch between the last 6 hours, 24 hours and 7 days. Overlapping bars and long bars show which jobs compete for the same time.","En dessous, une frise montre une ligne par tâche et une barre par exécution, colorée selon l'état : réussie, erreur, manquée et en cours. Choisissez les 6 dernières heures, 24 heures ou 7 jours. Les barres qui se chevauchent et les barres longues montrent quelles tâches se disputent le même créneau."
+"Every job in the cron configuration of Magento and of all modules: group, code, class, schedule, next run, last run and its status, average duration and success rate over 7 days. Filter by module, group, status or ""only with problems"".","Toutes les tâches de la configuration cron de Magento et de tous les modules : groupe, code, classe, planification, prochaine exécution, dernière exécution avec son état, durée moyenne et taux de réussite sur 7 jours. Filtrez par module, groupe, état ou « seulement avec problèmes »."
+"Run now: queues the job for the next cron run, within a minute. It runs under the usual Magento locks, outside the web request, so it cannot time out the page.","Run now : met la tâche en file pour le prochain passage du cron, en une minute au plus. Elle s'exécute avec les verrous habituels de Magento, hors de la requête web, donc la page ne peut pas expirer."
+"Disable / Enable: a disabled job is left out of the cron configuration and no longer runs. Its waiting rows are removed, because Magento would otherwise leave them waiting forever. Run now is off for a disabled job: enable it first.","Disable / Enable : une tâche désactivée est retirée de la configuration cron et ne s'exécute plus. Ses lignes en attente sont supprimées, car Magento les laisserait sinon attendre indéfiniment. Run now est inactif sur une tâche désactivée : activez-la d'abord."
+"Change schedule: a new cron expression, checked before it is saved, with a preview of the next 5 runs. Reset goes back to the schedule written by the module.","Change schedule : une nouvelle expression cron, vérifiée avant l'enregistrement, avec l'aperçu des 5 prochaines exécutions. Reset revient à la planification écrite par le module."
+"Indexers, the message queue consumers, quote cleanup, the newsletter queue and the cron history cleanup ask for one more confirmation before they are disabled or changed. They are not blocked.","Les indexeurs, les consommateurs de la file de messages, le nettoyage des paniers, la file de la newsletter et le nettoyage de l'historique cron demandent une confirmation de plus avant d'être désactivés ou modifiés. Ils ne sont pas bloqués."
+"Every run recorded by Magento in the cron_schedule table, with filters by job, status and period, the full error message and delete in bulk. A run that is still ""running"" long after it should have ended can be released with Mark as failed. Magento itself keeps the table tidy; the cleanup times are in System > Cron (Scheduled Tasks).","Chaque exécution enregistrée par Magento dans la table cron_schedule, avec des filtres par tâche, état et période, le message d'erreur complet et la suppression en masse. Une exécution restée « running » bien après la fin attendue peut être libérée avec Mark as failed. Magento nettoie lui-même la table ; les délais de nettoyage sont dans System > Cron (Scheduled Tasks)."
+"One tab for each product feed module installed and switched on in the settings. A feed is Used (scheduled and generated on time), Late (scheduled, but not generated after its last scheduled time plus 2 hours), Manual (no schedule, generated in the last 30 days) or Unused (no schedule and not generated for more than 30 days). The page shows the used feeds first; a switch shows all.","Un onglet par module de flux produits installé et activé dans les réglages. Un flux est Utilisé (planifié et généré à temps), En retard (planifié, mais non généré après son dernier moment planifié plus 2 heures), Manuel (sans planification, généré ces 30 derniers jours) ou Inutilisé (sans planification et non généré depuis plus de 30 jours). La page montre d'abord les flux utilisés ; un interrupteur les affiche tous."
+"""Used"" means scheduled and generated. Who downloads a feed from outside (Google, Facebook) cannot be seen from Magento; the web server logs show that.","« Utilisé » signifie planifié et généré. Qui télécharge un flux depuis l'extérieur (Google, Facebook) ne se voit pas depuis Magento ; les journaux du serveur web le montrent."
+"A card for each active SMCstylus module that has cron jobs or run reports: its jobs with schedule, last run and status, the latest run reports (taken, processed, failed, why the run stopped, duration) and its open problems. A run that ends as a success while some items failed is visible here.","Une carte par module SMCstylus actif ayant des tâches cron ou des rapports d'exécution : ses tâches avec planification, dernière exécution et état, les derniers rapports d'exécution (pris, traités, échoués, raison de l'arrêt, durée) et ses problèmes ouverts. Une exécution réussie où certains éléments ont échoué se voit ici."
+6. Alerts,6. Alertes
+"Each problem sends one email when it starts and one when it is over, never one per minute. When several problems start together they come in a single email. Every threshold is in Stores > Configuration > SMCstylus > Cron Manager > Alerts.","Chaque problème envoie un e-mail à son début et un à sa fin, jamais un par minute. Quand plusieurs problèmes commencent ensemble, ils arrivent dans un seul e-mail. Chaque seuil se règle dans Stores > Configuration > SMCstylus > Cron Manager > Alerts."
+Problem,Problème
+"When it opens (default values, set in the settings)","Ouverture (valeurs par défaut, réglables dans les réglages)"
+No job has started for 15 minutes.,Aucune tâche n'a démarré depuis 15 minutes.
+The last 3 runs of the same job all ended in an error.,Les 3 dernières exécutions de la même tâche se sont terminées en erreur.
+"A run has been ""running"" for more than 60 minutes.",Une exécution est « running » depuis plus de 60 minutes.
+5 or more runs were missed within the last hour.,5 exécutions manquées ou plus durant la dernière heure.
+The last 3 run reports of the job all have failed items.,Les 3 derniers rapports d'exécution de la tâche contiennent des éléments échoués.
+A scheduled feed was not generated within 2 hours of its scheduled time.,Un flux planifié n'a pas été généré dans les 2 heures suivant son moment planifié.
+"A problem closes by itself when its cause is gone, with a ""recovered"" email. Jobs can be left out of the alerts in the settings, one code per line. An optional daily digest lists the problems still open and arrives with the first cron run after 08:00.","Un problème se ferme tout seul quand sa cause disparaît, avec un e-mail « rétabli ». Des tâches peuvent être exclues des alertes dans les réglages, un code par ligne. Un résumé quotidien facultatif liste les problèmes encore ouverts et arrive au premier passage du cron après 08:00."
+"Alerts go to the addresses in Recipients; when it is empty, nothing is sent. Set the recipients before turning the module on. The first time it is turned on, one email may list problems that already exist.","Les alertes sont envoyées aux adresses de Recipients ; si le champ est vide, rien n'est envoyé. Définissez les destinataires avant d'activer le module. À la première activation, un e-mail peut lister des problèmes déjà existants."
+7. When cron itself stops,7. Quand le cron lui-même s'arrête
+"A cron job cannot report that cron is dead, so the module watches in three independent ways:",Une tâche cron ne peut pas signaler que le cron est mort ; le module surveille donc de trois façons indépendantes :
+"From the storefront: while visitors browse, at most once every 10 minutes (setting), the last start of any job is read. If it is older than the threshold, the problem opens and the email is sent after the page has been delivered, so the visitor never waits for the mail server. Admin, API and CLI requests do nothing.","Depuis la boutique : pendant que les visiteurs naviguent, au plus une fois toutes les 10 minutes (réglage), le dernier démarrage de n'importe quelle tâche est lu. S'il est plus ancien que le seuil, le problème s'ouvre et l'e-mail part une fois la page livrée, le visiteur n'attend donc pas le serveur de messagerie. Les requêtes admin, API et CLI ne font rien."
+In the admin: a red system message on every page for as long as the problem is open.,Dans l'admin : un message système rouge sur chaque page tant que le problème est ouvert.
+"From outside: the health URL, for a monitor such as UptimeRobot.","Depuis l'extérieur : l'URL de santé, pour un moniteur comme UptimeRobot."
+"The health URL is /smccron/health/check?token=YOUR_TOKEN on the store. It answers 200 when cron runs and 503 when it stopped, with a short JSON (ok, last_executed_at, open_incidents), and it is never cached. Without a token in the settings the URL answers 404 for everyone; a wrong token also gets 404.","L'URL de santé est /smccron/health/check?token=VOTRE_TOKEN sur la boutique. Elle répond 200 quand le cron tourne et 503 quand il s'est arrêté, avec un court JSON (ok, last_executed_at, open_incidents), et n'est jamais mise en cache. Sans token dans les réglages, l'URL répond 404 à tout le monde ; un mauvais token reçoit aussi 404."
+"The storefront check needs visitors, and the health URL needs a monitor. A shop nobody visits and nobody monitors can only be caught by the admin message.","La vérification depuis la boutique a besoin de visiteurs, et l'URL de santé a besoin d'un moniteur. Une boutique que personne ne visite ni ne surveille ne peut être détectée que par le message de l'admin."
+8. Settings,8. Réglages
+General: Enabled turns off all checks and emails; the screens stay available.,General : Enabled coupe toutes les vérifications et tous les e-mails ; les écrans restent disponibles.
+"Alerts: recipients, sender, email template, the thresholds above, jobs left out and the daily digest.","Alerts : destinataires, expéditeur, modèle d'e-mail, les seuils ci-dessus, tâches exclues et résumé quotidien."
+"Check from the Storefront: on or off, and how often.","Check from the Storefront : activé ou non, et à quelle fréquence."
+Health URL: the token. Use a long random value.,Health URL : le token. Utilisez une valeur longue et aléatoire.
+Sources: switches for the Feeds tabs and for the SMCstylus page. A switch set to No also stops the alerts of that source.,Sources : interrupteurs pour les onglets Feeds et pour la page SMCstylus. Un interrupteur sur No coupe aussi les alertes de cette source.
+Retention: how long the run reports are kept (30 days). The history of runs follows the Magento cron settings.,Retention : combien de temps les rapports d'exécution sont conservés (30 jours). L'historique des exécutions suit les réglages cron de Magento.
+9. Other modules,9. Autres modules
+The module needs none of them and changes none of them; the tabs appear only when the other module is active.,Le module n'a besoin d'aucun d'eux et n'en modifie aucun ; les onglets n'apparaissent que si l'autre module est actif.
+"Amasty Feed: read from its own tables (feeds, schedules, last generation). Each finished generation is noted through its ""amfeed_export_end"" event, which also closes a late-feed problem.","Amasty Feed : lu dans ses propres tables (flux, planifications, dernière génération). Chaque génération terminée est notée via son événement « amfeed_export_end », qui ferme aussi un problème de flux en retard."
+"Magebees ProductFeed: read from its feed table (schedule and last generation). It sends no event, so only the reading applies.","Magebees ProductFeed : lu dans sa table de flux (planification et dernière génération). Il n'envoie aucun événement, seule la lecture s'applique."
+"SMCstylus modules: a module that processes items in batches through MainCore's BoundedRun is reported automatically, under the job code it passes as the last argument (by default the name of its lock). Any other module can report a run itself by dispatching the ""smcstylus_job_run_after"" event with job_code and summary (claimed, processed, failed, stoppedBy, seconds).","Modules SMCstylus : un module qui traite des éléments par lots via BoundedRun de MainCore est signalé automatiquement, sous le code de tâche passé en dernier argument (par défaut le nom de son verrou). Tout autre module peut signaler lui-même une exécution en envoyant l'événement « smcstylus_job_run_after » avec job_code et summary (claimed, processed, failed, stoppedBy, seconds)."
+10. What it does not do,10. Ce qu'il ne fait pas
+It does not replace the cron entry of the server and never edits the crontab.,Il ne remplace pas l'entrée cron du serveur et ne modifie jamais le crontab.
+It does not manage the message queue consumers.,Il ne gère pas les consommateurs de la file de messages.
+It does not generate feeds; that stays with the feed module.,Il ne génère pas les flux ; cela reste le rôle du module de flux.
+It does not count who downloads a feed.,Il ne compte pas qui télécharge un flux.
+It does not delete data of other modules.,Il ne supprime pas les données des autres modules.
+"""%1"" is a critical job: confirm twice to disable it.",« %1 » est une tâche critique : confirmez deux fois pour la désactiver.
+The action failed. See the Cron Manager log.,L'action a échoué. Consultez le journal de Cron Manager.
+"No alert recipients are set, so no email is sent. Add them under Stores > Configuration > SMCstylus > Cron Manager > Alerts > Recipients.","Aucun destinataire d'alerte n'est défini, donc aucun e-mail n'est envoyé. Ajoutez-les sous Stores > Configuration > SMCstylus > Cron Manager > Alerts > Recipients."

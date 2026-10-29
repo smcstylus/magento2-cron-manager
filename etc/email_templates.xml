@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_CronManager – Email templates.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-cron-manager
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="smc_cron_manager_alerts_email_template" label="Cron Manager: Alert" file="alert.html"
+              type="html" module="SMCstylus_CronManager" area="frontend"/>
+    <template id="smc_cron_manager_digest_email_template" label="Cron Manager: Daily Digest" file="digest.html"
+              type="html" module="SMCstylus_CronManager" area="frontend"/>
+</config>

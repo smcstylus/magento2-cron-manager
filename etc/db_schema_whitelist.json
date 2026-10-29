@@ -1,0 +1,52 @@
+{
+    "smcstylus_cron_job_override": {
+        "column": {
+            "job_code": true,
+            "is_disabled": true,
+            "cron_expr": true,
+            "updated_at": true,
+            "updated_by": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "smcstylus_cron_incident": {
+        "column": {
+            "incident_id": true,
+            "type": true,
+            "job_code": true,
+            "subject_key": true,
+            "opened_at": true,
+            "last_seen_at": true,
+            "notified_at": true,
+            "resolved_at": true,
+            "details": true
+        },
+        "index": {
+            "SMCSTYLUS_CRON_INCIDENT_TYPE_JOB_CODE_SUBJECT_KEY_RESOLVED_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "smcstylus_cron_run_report": {
+        "column": {
+            "report_id": true,
+            "job_code": true,
+            "schedule_id": true,
+            "claimed": true,
+            "processed": true,
+            "failed": true,
+            "stopped_by": true,
+            "seconds": true,
+            "created_at": true
+        },
+        "index": {
+            "SMCSTYLUS_CRON_RUN_REPORT_JOB_CODE_CREATED_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}

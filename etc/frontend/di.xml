@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_CronManager – Storefront DI.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-cron-manager
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- a cache-marker hit builds only Config and the cache -->
+    <type name="SMCstylus\CronManager\Observer\StorefrontCronCheck">
+        <arguments>
+            <argument name="notifier" xsi:type="object">SMCstylus\CronManager\Model\Notifier\Proxy</argument>
+            <argument name="cronStopped" xsi:type="object">SMCstylus\CronManager\Model\Detector\CronStopped\Proxy</argument>
+            <argument name="incidents" xsi:type="object">SMCstylus\CronManager\Model\IncidentRepository\Proxy</argument>
+            <argument name="lockManager" xsi:type="object">Magento\Framework\Lock\LockManagerInterface\Proxy</argument>
+        </arguments>
+    </type>
+</config>

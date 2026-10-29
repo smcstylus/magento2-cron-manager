@@ -1,0 +1,75 @@
+<?php
+/**
+ * SMCstylus_CronManager – Overview page.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-cron-manager
+ */
+/** @var \SMCstylus\CronManager\Block\Adminhtml\Overview $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$st = $block->status();
+$incidents = $block->openIncidents();
+$slowest = $block->slowest();
+$tone = $st['never'] ? 'off' : ($st['ok'] ? 'ok' : 'bad');
+$headline = $st['never'] ? __('No job has run yet')
+    : ($st['ok'] ? __('Cron is running') : __('Cron seems to be stopped'));
+?>
+<div class="smc-cron smc-ov">
+    <div class="smc-ov-top">
+        <section class="smc-card smc-status smc-status-<?= $tone ?>" aria-labelledby="smc-ov-status">
+            <span class="smc-cron-pill smc-cron-pill-<?= $tone ?>"><?= $escaper->escapeHtml($st['never'] ? __('Waiting') : ($st['ok'] ? __('OK') : __('Stopped'))) ?></span>
+            <h2 id="smc-ov-status" class="smc-card-title"><?= $escaper->escapeHtml($headline) ?></h2>
+            <?php if ($st['last'] !== null): ?>
+                <p class="smc-cron-sub smc-lead">
+                    <?= $escaper->escapeHtml(__('Last job ran %1', $block->ago($st['ago']))) ?>
+                    (<?= $escaper->escapeHtml($block->showTs($st['last'])) ?>).
+                    <?= $escaper->escapeHtml(__('An alert goes out after %1 minutes without any run.', $st['threshold'])) ?>
+                </p>
+            <?php endif; ?>
+            <?php if (!$block->hasRecipients()): ?>
+                <p class="smc-cron-sub smc-lead"><?= $escaper->escapeHtml(__('No alert recipients are set, so no email is sent. Add them under Stores > Configuration > SMCstylus > Cron Manager > Alerts > Recipients.')) ?></p>
+            <?php endif; ?>
+            <div class="smc-incidents">
+                <h3 class="smc-card-sub"><?= $escaper->escapeHtml(__('Open incidents')) ?>
+                    <span class="smc-count<?= $incidents ? ' smc-count-bad' : '' ?>"><?= count($incidents) ?></span></h3>
+                <?php if (!$incidents): ?>
+                    <p class="smc-cron-sub"><?= $escaper->escapeHtml(__('Nothing needs attention.')) ?></p>
+                <?php else: ?>
+                    <ul class="smc-list">
+                        <?php foreach (array_slice($incidents, 0, 6) as $i): ?>
+                            <li>
+                                <span class="smc-cron-pill smc-cron-pill-bad"><?= $escaper->escapeHtml($block->incidentLabel((string)$i['type'])) ?></span>
+                                <strong><?= $escaper->escapeHtml((string)($i['job_code'] ?? '')) ?></strong>
+                                <span class="smc-cron-sub"><?= $escaper->escapeHtml(__('since %1', $block->showTs((int)strtotime($i['opened_at'] . ' UTC')))) ?></span>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                    <?php if (count($incidents) > 6): ?>
+                        <p class="smc-cron-sub"><?= $escaper->escapeHtml(__('and %1 more', count($incidents) - 6)) ?></p>
+                    <?php endif; ?>
+                <?php endif; ?>
+            </div>
+        </section>
+
+        <section class="smc-card" aria-labelledby="smc-ov-slow">
+            <h2 id="smc-ov-slow" class="smc-card-title"><?= $escaper->escapeHtml(__('Slowest jobs, last 24 hours')) ?></h2>
+            <?php if (!$slowest): ?>
+                <p class="smc-cron-sub"><?= $escaper->escapeHtml(__('No finished run in the last 24 hours.')) ?></p>
+            <?php else: ?>
+                <ol class="smc-rank">
+                    <?php foreach ($slowest as $s): ?>
+                        <li>
+                            <span class="smc-rank-name"><?= $escaper->escapeHtml($s['code']) ?></span>
+                            <span class="smc-rank-val"><?= $escaper->escapeHtml($block->duration($s['seconds'])) ?></span>
+                            <span class="smc-cron-sub smc-rank-sub"><?= $escaper->escapeHtml(__('%1 run(s), average', $s['runs'])) ?></span>
+                        </li>
+                    <?php endforeach; ?>
+                </ol>
+            <?php endif; ?>
+        </section>
+    </div>
+
+    <?= $block->getChildHtml('timeline') ?>
+</div>

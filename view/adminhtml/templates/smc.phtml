@@ -1,0 +1,99 @@
+<?php
+/**
+ * SMCstylus_CronManager – SMCstylus modules page.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-cron-manager
+ */
+/** @var \SMCstylus\CronManager\Block\Adminhtml\SmcModules $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$mods = $block->modules();
+?>
+<div class="smc-cron smc-smc">
+    <?php if (!$block->isEnabled()): ?>
+        <section class="smc-card smc-empty-card">
+            <h2 class="smc-card-title"><?= $escaper->escapeHtml(__('SMCstylus modules are hidden')) ?></h2>
+            <p><?= $escaper->escapeHtml(__('Turn on "Show SMCstylus Modules" in the Sources settings to see their jobs and run reports here.')) ?></p>
+            <p><a class="action-default" href="<?= $escaper->escapeUrl($block->settingsUrl()) ?>"><?= $escaper->escapeHtml(__('Open the Sources settings')) ?></a></p>
+        </section>
+    <?php elseif (!$mods): ?>
+        <section class="smc-card smc-empty-card">
+            <h2 class="smc-card-title"><?= $escaper->escapeHtml(__('No SMCstylus job found')) ?></h2>
+            <p><?= $escaper->escapeHtml(__('No enabled SMCstylus module has a cron job yet.')) ?></p>
+        </section>
+    <?php else: ?>
+        <div class="smc-grid">
+            <?php foreach ($mods as $name => $m): ?>
+                <section class="smc-card smc-module" aria-labelledby="smc-m-<?= $escaper->escapeHtmlAttr($name) ?>">
+                    <header class="smc-bar">
+                        <h2 class="smc-card-title" id="smc-m-<?= $escaper->escapeHtmlAttr($name) ?>"><?= $escaper->escapeHtml($name) ?></h2>
+                        <?php if ($m['incidents']): ?>
+                            <span class="smc-cron-pill smc-cron-pill-bad"><?= $escaper->escapeHtml(__('%1 open incident(s)', count($m['incidents']))) ?></span>
+                        <?php else: ?>
+                            <span class="smc-cron-pill smc-cron-pill-ok"><?= $escaper->escapeHtml(__('No problem')) ?></span>
+                        <?php endif; ?>
+                    </header>
+
+                    <?php if ($m['incidents']): ?>
+                        <ul class="smc-list smc-list-bad">
+                            <?php foreach ($m['incidents'] as $i): ?>
+                                <li><strong><?= $escaper->escapeHtml((string)$i['job_code']) ?></strong>
+                                    <span class="smc-cron-sub"><?= $escaper->escapeHtml(mb_strimwidth((string)$i['details'], 0, 140, '...')) ?></span></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    <?php endif; ?>
+
+                    <?php if ($m['jobs']): ?>
+                        <h3 class="smc-card-sub"><?= $escaper->escapeHtml(__('Jobs')) ?></h3>
+                        <ul class="smc-jobs">
+                            <?php foreach ($m['jobs'] as $r): ?>
+                                <li class="<?= $r->disabled ? 'smc-cron-disabled' : '' ?>">
+                                    <div>
+                                        <strong><?= $escaper->escapeHtml($r->code) ?></strong>
+                                        <div class="smc-cron-sub"><code><?= $escaper->escapeHtml($r->effectiveExpr ?? '-') ?></code>
+                                            <?= $r->lastRun ? $escaper->escapeHtml(__('last run %1', $block->showDate($r->lastRun))) : '' ?></div>
+                                    </div>
+                                    <span class="smc-cron-pill smc-cron-pill-<?= $block->pillClass($r) ?>"><?= $escaper->escapeHtml($block->statusLabel($block->statusOf($r))) ?></span>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    <?php endif; ?>
+
+                    <h3 class="smc-card-sub"><?= $escaper->escapeHtml(__('Latest runs')) ?></h3>
+                    <?php if (!$m['reports']): ?>
+                        <p class="smc-cron-sub"><?= $escaper->escapeHtml(__('No run report yet.')) ?></p>
+                    <?php else: ?>
+                        <table class="smc-mini">
+                            <thead>
+                            <tr>
+                                <th><?= $escaper->escapeHtml(__('When')) ?></th>
+                                <th><?= $escaper->escapeHtml(__('Job')) ?></th>
+                                <th class="num"><?= $escaper->escapeHtml(__('Claimed')) ?></th>
+                                <th class="num"><?= $escaper->escapeHtml(__('Processed')) ?></th>
+                                <th class="num"><?= $escaper->escapeHtml(__('Failed')) ?></th>
+                                <th><?= $escaper->escapeHtml(__('Stopped by')) ?></th>
+                                <th class="num"><?= $escaper->escapeHtml(__('Seconds')) ?></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <?php foreach ($m['reports'] as $rep): ?>
+                                <tr>
+                                    <td><?= $escaper->escapeHtml($block->reportTime((string)$rep['created_at'])) ?></td>
+                                    <td class="smc-clip" title="<?= $escaper->escapeHtmlAttr((string)$rep['job_code']) ?>"><?= $escaper->escapeHtml((string)$rep['job_code']) ?></td>
+                                    <td class="num"><?= (int)$rep['claimed'] ?></td>
+                                    <td class="num"><?= (int)$rep['processed'] ?></td>
+                                    <td class="num<?= (int)$rep['failed'] ? ' smc-bad' : '' ?>"><?= (int)$rep['failed'] ?></td>
+                                    <td><?= $escaper->escapeHtml((string)$rep['stopped_by']) ?></td>
+                                    <td class="num"><?= $escaper->escapeHtml(number_format((float)$rep['seconds'], 1)) ?></td>
+                                </tr>
+                            <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    <?php endif; ?>
+                </section>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
+</div>

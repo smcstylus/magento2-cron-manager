@@ -1,0 +1,117 @@
+<?php
+/**
+ * SMCstylus_CronManager – Jobs table.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-cron-manager
+ */
+/** @var \SMCstylus\CronManager\Block\Adminhtml\Jobs $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$f = $block->getFilters();
+$choices = $block->getFilterChoices();
+$rows = $block->getRows($f);
+$manage = $block->canManage();
+$formKey = $block->getFormKey();
+$back = '<input type="hidden" name="back" value="' . $escaper->escapeHtmlAttr(http_build_query(array_filter($f))) . '">';
+$act = static fn(string $a) => $block->getUrl('*/*/' . $a);
+$select = static function (string $name, array $opts, string $cur, string $all) use ($escaper) {
+    $h = '<select name="' . $name . '"><option value="">' . $escaper->escapeHtml($all) . '</option>';
+    foreach ($opts as $o) {
+        $h .= '<option value="' . $escaper->escapeHtmlAttr($o) . '"' . ($o === $cur ? ' selected' : '') . '>'
+            . $escaper->escapeHtml($o) . '</option>';
+    }
+    return $h . '</select>';
+};
+?>
+<div class="smc-cron" id="smc-cron-jobs" data-mage-init='{"SMCstylus_CronManager/js/cron-manager": {"previewUrl": "<?= $escaper->escapeJs($block->getUrl('*/*/preview')) ?>"}}'>
+    <form class="smc-cron-filters" method="get" action="<?= $escaper->escapeUrl($block->getUrl('*/*/index')) ?>">
+        <?= $select('module', $choices['modules'], $f['module'], (string)__('All modules')) ?>
+        <?= $select('group', $choices['groups'], $f['group'], (string)__('All groups')) ?>
+        <?= $select('status', $block->getStatuses(), $f['status'], (string)__('Any status')) ?>
+        <label><input type="checkbox" name="problems" value="1"<?= $f['problems'] ? ' checked' : '' ?>> <?= $escaper->escapeHtml(__('Only with problems')) ?></label>
+        <button type="submit" class="action-default"><?= $escaper->escapeHtml(__('Filter')) ?></button>
+        <a href="<?= $escaper->escapeUrl($block->getUrl('*/*/index')) ?>"><?= $escaper->escapeHtml(__('Reset filters')) ?></a>
+        <span class="smc-cron-count"><?= $escaper->escapeHtml(__('%1 job(s)', count($rows))) ?></span>
+    </form>
+
+    <table class="data-grid smc-cron-table">
+        <thead>
+        <tr>
+            <th><?= $escaper->escapeHtml(__('Job')) ?></th>
+            <th><?= $escaper->escapeHtml(__('Schedule')) ?></th>
+            <th><?= $escaper->escapeHtml(__('Next run')) ?></th>
+            <th><?= $escaper->escapeHtml(__('Last run')) ?></th>
+            <th><?= $escaper->escapeHtml(__('Avg (s)')) ?></th>
+            <th><?= $escaper->escapeHtml(__('Success 7d')) ?></th>
+            <th><?= $escaper->escapeHtml(__('Actions')) ?></th>
+        </tr>
+        </thead>
+        <tbody>
+        <?php if (!$rows): ?>
+            <tr><td colspan="7"><?= $escaper->escapeHtml(__('No job matches the filters.')) ?></td></tr>
+        <?php endif; ?>
+        <?php foreach ($rows as $r): ?>
+            <?php $status = $block->statusOf($r); ?>
+            <tr class="<?= $r->disabled ? 'smc-cron-disabled' : '' ?>">
+                <td>
+                    <strong><?= $escaper->escapeHtml($r->code) ?></strong>
+                    <div class="smc-cron-sub"><?= $escaper->escapeHtml($r->module) ?> &middot; <?= $escaper->escapeHtml($r->group) ?></div>
+                    <div class="smc-cron-sub"><?= $escaper->escapeHtml(ltrim($r->instance, '\\') . '::' . $r->method) ?></div>
+                </td>
+                <td>
+                    <code><?= $escaper->escapeHtml($r->effectiveExpr ?? '—') ?></code>
+                    <?php if ($r->overridden): ?>
+                        <span class="smc-cron-pill smc-cron-pill-warn" title="<?= $escaper->escapeHtmlAttr(__('Module default: %1', $r->configExpr ?? '—')) ?>"><?= $escaper->escapeHtml(__('Overridden')) ?></span>
+                    <?php endif; ?>
+                </td>
+                <td><?= $escaper->escapeHtml($r->disabled ? __('Disabled') : ($block->showDate($r->nextRun) ?: '—')) ?></td>
+                <td>
+                    <span class="smc-cron-pill smc-cron-pill-<?= $block->pillClass($r) ?>"><?= $escaper->escapeHtml(__(ucfirst($status))) ?></span>
+                    <div class="smc-cron-sub"><?= $escaper->escapeHtml($block->showDate($r->lastRun)) ?></div>
+                </td>
+                <td><?= $r->avgSeconds === null ? '—' : $escaper->escapeHtml(number_format($r->avgSeconds, 1)) ?></td>
+                <td><?= $r->successRate === null ? '—' : $escaper->escapeHtml((string)round($r->successRate * 100)) . '%' ?></td>
+                <td class="smc-cron-actions">
+                    <?php if ($manage): ?>
+                        <?php
+                        $form = fn(string $a, string $label, string $attrs = '', string $btn = '', string $extra = '') => '<form method="post" action="'
+                            . $escaper->escapeUrl($act($a)) . '" ' . $attrs . '><input type="hidden" name="form_key" value="' . $escaper->escapeHtmlAttr($formKey)
+                            . '"><input type="hidden" name="job" value="' . $escaper->escapeHtmlAttr($r->code) . '">' . $back . $extra
+                            . '<button type="submit" class="action-default ' . $btn . '"' . ($attrs !== '' ? ' disabled data-js-enable' : '') . '>' . $escaper->escapeHtml($label) . '</button></form>';
+                        $run = $form('runNow', (string)__('Run now'), '', '', '');
+                        if ($r->disabled) {
+                            $run = '<span title="' . $escaper->escapeHtmlAttr(__('Enable first')) . '"><button type="button" class="action-default" disabled>'
+                                . $escaper->escapeHtml(__('Run now')) . '</button></span>';
+                        }
+                        echo $run;
+                        if ($r->disabled) {
+                            echo $form('enable', (string)__('Enable'));
+                        } else {
+                            $confirm = 'data-confirm="' . $escaper->escapeHtmlAttr(__('Disable "%1"? Its pending runs are removed.', $r->code)) . '"';
+                            if ($block->isCritical($r->code)) {
+                                $confirm .= ' data-confirm2="' . $escaper->escapeHtmlAttr(__('"%1" is a critical Magento job. Really disable it?', $r->code)) . '"';
+                            }
+                            echo $form('disable', (string)__('Disable'), $confirm);
+                        }
+                        ?>
+                        <form method="post" class="smc-cron-resched" action="<?= $escaper->escapeUrl($act('reschedule')) ?>">
+                            <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($formKey) ?>">
+                            <input type="hidden" name="job" value="<?= $escaper->escapeHtmlAttr($r->code) ?>">
+                            <?= $back ?>
+                            <input type="text" name="expr" class="smc-cron-expr" value="<?= $escaper->escapeHtmlAttr($r->effectiveExpr ?? '') ?>"
+                                   placeholder="*/5 * * * *" aria-label="<?= $escaper->escapeHtmlAttr(__('Cron expression')) ?>">
+                            <button type="submit" class="action-default"><?= $escaper->escapeHtml(__('Reschedule')) ?></button>
+                            <?php if ($r->overridden): ?>
+                                <button type="submit" class="action-default" name="expr" value="" data-reset="1"><?= $escaper->escapeHtml(__('Reset')) ?></button>
+                            <?php endif; ?>
+                            <div class="smc-cron-preview" aria-live="polite"></div>
+                        </form>
+                    <?php endif; ?>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+</div>

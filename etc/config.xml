@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_CronManager – Default Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-cron-manager
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <smc_cron_manager>
+            <general>
+                <enabled>1</enabled>
+            </general>
+            <alerts>
+                <recipients></recipients>
+                <sender>general</sender>
+                <email_template>smc_cron_manager_alerts_email_template</email_template>
+                <stopped_threshold>15</stopped_threshold>
+                <failing_runs>3</failing_runs>
+                <stuck_minutes>60</stuck_minutes>
+                <missed_per_hour>5</missed_per_hour>
+                <excluded_jobs></excluded_jobs>
+                <daily_digest>0</daily_digest>
+            </alerts>
+            <storefront>
+                <check_enabled>1</check_enabled>
+                <check_interval>10</check_interval>
+            </storefront>
+            <health>
+                <token></token>
+            </health>
+            <sources>
+                <show_amasty_feed>1</show_amasty_feed>
+                <show_magebees_feed>1</show_magebees_feed>
+                <show_smc_modules>1</show_smc_modules>
+            </sources>
+            <retention>
+                <report_days>30</report_days>
+            </retention>
+        </smc_cron_manager>
+    </default>
+</config>

@@ -1,0 +1,71 @@
+<?php
+/**
+ * SMCstylus_CronManager – Overview timeline.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-cron-manager
+ */
+/** @var \SMCstylus\CronManager\Block\Adminhtml\Timeline $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$range = $block->getRange();
+$now = time();
+$span = $block->span($range);
+$from = $now - $span;
+$lanes = $block->lanes($range, $now);
+$labels = ['success' => __('Success'), 'running' => __('Running'), 'missed' => __('Missed'), 'error' => __('Error')];
+$pos = static fn(int $t) => round(($t - $from) / $span * 100, 3);
+$tickFmt = $range === '7d' ? 'M j' : 'H:i';
+?>
+<section class="smc-card smc-tl" aria-labelledby="smc-tl-title">
+    <header class="smc-tl-head">
+        <h2 id="smc-tl-title" class="smc-card-title"><?= $escaper->escapeHtml(__('Timeline')) ?></h2>
+        <nav class="smc-seg" aria-label="<?= $escaper->escapeHtmlAttr(__('Time range')) ?>">
+            <?php foreach (['6h' => __('6 hours'), '24h' => __('24 hours'), '7d' => __('7 days')] as $key => $text): ?>
+                <a href="<?= $escaper->escapeUrl($block->getUrl('*/*/index', ['range' => $key])) ?>"<?= $key === $range ? ' class="is-active" aria-current="true"' : '' ?>><?= $escaper->escapeHtml($text) ?></a>
+            <?php endforeach; ?>
+        </nav>
+        <ul class="smc-legend" aria-label="<?= $escaper->escapeHtmlAttr(__('Legend')) ?>">
+            <?php foreach ($labels as $key => $text): ?>
+                <li><i class="smc-tl-bar smc-tl-<?= $key ?>"></i><?= $escaper->escapeHtml($text) ?></li>
+            <?php endforeach; ?>
+        </ul>
+    </header>
+
+    <?php if (!$lanes): ?>
+        <p class="smc-empty"><?= $escaper->escapeHtml(__('No job ran in this period.')) ?></p>
+    <?php else: ?>
+        <div class="smc-tl-grid">
+            <div class="smc-tl-lane smc-tl-axis" aria-hidden="true">
+                <span class="smc-tl-name"></span>
+                <div class="smc-tl-track">
+                    <?php for ($i = 0; $i < 6; $i++): ?>
+                        <span class="smc-tl-tick" style="left: <?= round($i * 100 / 6, 3) ?>%"><?= $escaper->escapeHtml($block->showTs($from + (int)($span * $i / 6), $tickFmt)) ?></span>
+                    <?php endfor; ?>
+                    <span class="smc-tl-tick smc-tl-tick-end"><?= $escaper->escapeHtml(__('now')) ?></span>
+                </div>
+            </div>
+            <?php foreach ($lanes as $job => $segs): ?>
+                <div class="smc-tl-lane">
+                    <span class="smc-tl-name" title="<?= $escaper->escapeHtmlAttr((string)$job) ?>"><?= $escaper->escapeHtml((string)$job) ?></span>
+                    <div class="smc-tl-track">
+                        <?php foreach ($segs as $s): ?>
+                            <?php
+                            $tip = (string)__('%1: %2, %3', $job, $labels[$s['status']] ?? $s['status'], $block->showTs($s['start'], 'Y-m-d H:i'));
+                            $left = $pos($s['start']);
+                            $width = max(0, $pos($s['end']) - $left);
+                            ?>
+                            <i class="smc-tl-bar smc-tl-<?= $escaper->escapeHtmlAttr($s['status']) ?>" role="img" style="left: <?= $left ?>%; width: <?= $width ?>%"
+                               title="<?= $escaper->escapeHtmlAttr($tip) ?>" aria-label="<?= $escaper->escapeHtmlAttr($tip) ?>"></i>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+        <p class="smc-cron-sub smc-tl-foot">
+            <?= $escaper->escapeHtml(__('Busiest jobs first, %1 of %2 shown. Times in the admin time zone.', count($lanes), $block->getTotalLanes())) ?>
+            <?= $escaper->escapeHtml(__('Runs are grouped in %1-minute blocks.', intdiv($block->bucketSeconds($range), 60))) ?>
+        </p>
+    <?php endif; ?>
+</section>

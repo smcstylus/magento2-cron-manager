@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_CronManager – DI Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-cron-manager
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- Disable and reschedule overrides; the plugin never throws -->
+    <type name="Magento\Cron\Model\Config">
+        <plugin name="smcstylus_cronmanager_overrides" type="SMCstylus\CronManager\Plugin\Cron\ConfigPlugin"/>
+    </type>
+    <type name="SMCstylus\CronManager\Model\Detector\FeedStale">
+        <arguments>
+            <argument name="sources" xsi:type="array">
+                <item name="amasty" xsi:type="object">SMCstylus\CronManager\Model\Feed\AmastySource</item>
+                <item name="magebees" xsi:type="object">SMCstylus\CronManager\Model\Feed\MagebeesSource</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="SMCstylus\CronManager\Block\Adminhtml\Feeds">
+        <arguments>
+            <argument name="sources" xsi:type="array">
+                <item name="amasty" xsi:type="object">SMCstylus\CronManager\Model\Feed\AmastySource</item>
+                <item name="magebees" xsi:type="object">SMCstylus\CronManager\Model\Feed\MagebeesSource</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="SMCstylus\CronManager\Cron\Watch">
+        <arguments>
+            <argument name="detectors" xsi:type="array">
+                <item name="cron_stopped" xsi:type="object">SMCstylus\CronManager\Model\Detector\CronStopped</item>
+                <item name="job_failing" xsi:type="object">SMCstylus\CronManager\Model\Detector\JobFailing</item>
+                <item name="job_stuck" xsi:type="object">SMCstylus\CronManager\Model\Detector\JobStuck</item>
+                <item name="job_missed" xsi:type="object">SMCstylus\CronManager\Model\Detector\JobMissed</item>
+                <item name="job_partial" xsi:type="object">SMCstylus\CronManager\Model\Detector\JobPartial</item>
+                <item name="feed_stale" xsi:type="object">SMCstylus\CronManager\Model\Detector\FeedStale</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="SMCstylus\CronManager\Model\ResourceModel\History\Grid\Collection">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">cron_schedule</argument>
+            <argument name="resourceModel" xsi:type="string">Magento\Cron\Model\ResourceModel\Schedule</argument>
+        </arguments>
+    </type>
+</config>

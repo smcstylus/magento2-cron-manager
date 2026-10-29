@@ -1,0 +1,121 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_CronManager – System Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-cron-manager
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="smc_cron_manager" translate="label" sortOrder="260" showInDefault="1">
+            <label>Cron Manager</label>
+            <tab>smcstylus</tab>
+            <resource>SMCstylus_CronManager::config</resource>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1">
+                <label>General</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Turns off alerts and the checks of the module. The screens stay available.</comment>
+                </field>
+                <field id="history" translate="label comment" type="note" sortOrder="20" showInDefault="1">
+                    <label>Cron history</label>
+                    <frontend_model>SMCstylus\CronManager\Block\Adminhtml\System\Config\CronHistory</frontend_model>
+                    <comment>How long Magento keeps the rows of cron_schedule, per cron group.</comment>
+                </field>
+            </group>
+            <group id="alerts" translate="label comment" sortOrder="20" showInDefault="1">
+                <label>Alerts</label>
+                <comment>One email per problem when it starts and one "recovered" email when it is over, plus an optional daily digest of what is still open.</comment>
+                <field id="recipients" translate="label comment" type="text" sortOrder="10" showInDefault="1">
+                    <label>Recipients</label>
+                    <comment>Email addresses separated by commas. Alerts are sent only when at least one valid address is set.</comment>
+                </field>
+                <field id="sender" translate="label" type="select" sortOrder="20" showInDefault="1" canRestore="1">
+                    <label>Sender</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+                </field>
+                <field id="email_template" translate="label" type="select" sortOrder="30" showInDefault="1" canRestore="1">
+                    <label>Email Template</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+                <field id="stopped_threshold" translate="label comment" type="text" sortOrder="40" showInDefault="1" canRestore="1">
+                    <label>Cron Stopped After (minutes)</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <comment>No job has run for this long.</comment>
+                </field>
+                <field id="failing_runs" translate="label comment" type="text" sortOrder="50" showInDefault="1" canRestore="1">
+                    <label>Job Failing After (runs in a row)</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                </field>
+                <field id="stuck_minutes" translate="label comment" type="text" sortOrder="60" showInDefault="1" canRestore="1">
+                    <label>Job Stuck After (minutes)</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <comment>A job still running after this long.</comment>
+                </field>
+                <field id="missed_per_hour" translate="label comment" type="text" sortOrder="70" showInDefault="1" canRestore="1">
+                    <label>Missed Runs per Hour</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                    <comment>Alert when a job misses this many runs within an hour.</comment>
+                </field>
+                <field id="excluded_jobs" translate="label comment" type="textarea" sortOrder="80" showInDefault="1">
+                    <label>Jobs Left Out of Alerts</label>
+                    <comment>One job code per line.</comment>
+                </field>
+                <field id="daily_digest" translate="label comment" type="select" sortOrder="90" showInDefault="1" canRestore="1">
+                    <label>Daily Digest</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>One email a day with the open incidents and the slowest jobs.</comment>
+                </field>
+            </group>
+            <group id="storefront" translate="label comment" sortOrder="30" showInDefault="1">
+                <label>Check from the Storefront</label>
+                <comment>Cron cannot report that it has stopped, so the storefront checks it while visitors browse.</comment>
+                <field id="check_enabled" translate="label" type="select" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="check_interval" translate="label comment" type="text" sortOrder="20" showInDefault="1" canRestore="1">
+                    <label>Check Every (minutes)</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                </field>
+            </group>
+            <group id="health" translate="label comment" sortOrder="40" showInDefault="1">
+                <label>Health URL</label>
+                <field id="token" translate="label comment" type="text" sortOrder="10" showInDefault="1">
+                    <label>Token</label>
+                    <comment>For an outside monitor. Empty: the URL is off.</comment>
+                </field>
+            </group>
+            <group id="sources" translate="label" sortOrder="50" showInDefault="1">
+                <label>Sources</label>
+                <field id="show_amasty_feed" translate="label comment" type="select" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>Show Amasty Feed</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>No: hides the tab and stops the stale feed alerts of this source.</comment>
+                </field>
+                <field id="show_magebees_feed" translate="label comment" type="select" sortOrder="20" showInDefault="1" canRestore="1">
+                    <label>Show Magebees ProductFeed</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>No: hides the tab and stops the stale feed alerts of this source.</comment>
+                </field>
+                <field id="show_smc_modules" translate="label" type="select" sortOrder="30" showInDefault="1" canRestore="1">
+                    <label>Show SMCstylus Modules</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+            <group id="retention" translate="label" sortOrder="60" showInDefault="1">
+                <label>Retention</label>
+                <field id="report_days" translate="label comment" type="text" sortOrder="10" showInDefault="1" canRestore="1">
+                    <label>Keep Run Reports (days)</label>
+                    <validate>required-entry validate-digits validate-greater-than-zero</validate>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

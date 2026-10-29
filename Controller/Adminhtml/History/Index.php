@@ -1,0 +1,46 @@
+<?php
+/**
+ * SMCstylus_CronManager – History page controller.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-cron-manager
+ */
+declare(strict_types=1);
+
+namespace SMCstylus\CronManager\Controller\Adminhtml\History;
+
+use Magento\Backend\App\Action;
+use Magento\Backend\App\Action\Context;
+use Magento\Framework\App\Action\HttpGetActionInterface;
+use Magento\Framework\View\Result\PageFactory;
+
+class Index extends Action implements HttpGetActionInterface
+{
+    public const ADMIN_RESOURCE = 'SMCstylus_CronManager::view';
+
+    /** @var PageFactory */
+    private PageFactory $pageFactory;
+
+    /**
+     * @param Context $context
+     * @param PageFactory $pageFactory
+     */
+    public function __construct(Context $context, PageFactory $pageFactory)
+    {
+        parent::__construct($context);
+        $this->pageFactory = $pageFactory;
+    }
+
+    /**
+     * @inheritdoc
+     */
+    public function execute()
+    {
+        $page = $this->pageFactory->create();
+        $page->setActiveMenu('SMCstylus_CronManager::history');
+        $page->getConfig()->getTitle()->prepend(__('Cron History'));
+        return $page;
+    }
+}

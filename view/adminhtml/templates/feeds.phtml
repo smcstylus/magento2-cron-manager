@@ -1,0 +1,76 @@
+<?php
+/**
+ * SMCstylus_CronManager – Feeds page.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-cron-manager
+ */
+/** @var \SMCstylus\CronManager\Block\Adminhtml\Feeds $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$sources = $block->sources();
+$active = $block->activeCode();
+$rows = $block->rows();
+$all = $block->showAll();
+?>
+<div class="smc-cron smc-feeds">
+    <?php if (!$sources): ?>
+        <section class="smc-card smc-empty-card">
+            <h2 class="smc-card-title"><?= $escaper->escapeHtml(__('No feed module to show')) ?></h2>
+            <p><?= $escaper->escapeHtml(__('Feeds appear here when Amasty Feed or Magebees ProductFeed is installed and its switch is on.')) ?></p>
+            <p><a class="action-default" href="<?= $escaper->escapeUrl($block->settingsUrl()) ?>"><?= $escaper->escapeHtml(__('Open the Sources settings')) ?></a></p>
+        </section>
+    <?php else: ?>
+        <nav class="smc-tabs" aria-label="<?= $escaper->escapeHtmlAttr(__('Feed source')) ?>">
+            <?php foreach ($sources as $code => $s): ?>
+                <a href="<?= $escaper->escapeUrl($block->getUrl('*/*/index', ['source' => $code] + ($all ? ['all' => 1] : []))) ?>"<?= $code === $active ? ' class="is-active" aria-current="page"' : '' ?>><?= $escaper->escapeHtml($block->sourceName($code)) ?></a>
+            <?php endforeach; ?>
+        </nav>
+
+        <section class="smc-card smc-card-flush">
+            <header class="smc-bar">
+                <h2 class="smc-card-title"><?= $escaper->escapeHtml($block->sourceName($active)) ?></h2>
+                <?php if ($block->lateCount()): ?>
+                    <span class="smc-cron-pill smc-cron-pill-bad"><?= $escaper->escapeHtml(__('%1 late', $block->lateCount())) ?></span>
+                <?php endif; ?>
+                <?php if ($all): ?>
+                    <a class="smc-link" href="<?= $escaper->escapeUrl($block->getUrl('*/*/index', ['source' => $active])) ?>"><?= $escaper->escapeHtml(__('Only feeds in use')) ?></a>
+                <?php elseif ($block->hiddenCount()): ?>
+                    <a class="smc-link" href="<?= $escaper->escapeUrl($block->getUrl('*/*/index', ['source' => $active, 'all' => 1])) ?>"><?= $escaper->escapeHtml(__('Show all, %1 hidden', $block->hiddenCount())) ?></a>
+                <?php endif; ?>
+            </header>
+            <table class="data-grid smc-cron-table">
+                <thead>
+                <tr>
+                    <th><?= $escaper->escapeHtml(__('Feed')) ?></th>
+                    <th><?= $escaper->escapeHtml(__('Store')) ?></th>
+                    <th><?= $escaper->escapeHtml(__('Schedule')) ?></th>
+                    <th><?= $escaper->escapeHtml(__('Last generated')) ?></th>
+                    <th><?= $escaper->escapeHtml(__('State')) ?></th>
+                </tr>
+                </thead>
+                <tbody>
+                <?php if (!$rows): ?>
+                    <tr><td colspan="5" class="smc-empty"><?= $escaper->escapeHtml($all ? __('This source has no feed yet.') : __('No feed is in use. Show all to see the hidden ones.')) ?></td></tr>
+                <?php endif; ?>
+                <?php foreach ($rows as $r): ?>
+                    <?php [$cls, $text] = $block->statePill($r->state); ?>
+                    <tr>
+                        <td><strong><?= $escaper->escapeHtml($r->name) ?></strong><div class="smc-cron-sub">#<?= (int)$r->id ?></div></td>
+                        <td><?= $escaper->escapeHtml($r->store) ?></td>
+                        <td><?= $escaper->escapeHtml($r->schedule === 'manual' ? __('Manual') : $r->schedule) ?></td>
+                        <td><?= $r->lastGenerated ? $escaper->escapeHtml($block->showDate($r->lastGenerated)) : '<span class="smc-cron-sub">' . $escaper->escapeHtml(__('Never')) . '</span>' ?></td>
+                        <td>
+                            <span class="smc-cron-pill smc-cron-pill-<?= $cls ?>"><?= $escaper->escapeHtml($text) ?></span>
+                            <?php if ($r->state === 'late' && $r->expectedBy): ?>
+                                <div class="smc-cron-sub"><?= $escaper->escapeHtml(__('expected by %1', $block->showDate($r->expectedBy))) ?></div>
+                            <?php endif; ?>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        </section>
+    <?php endif; ?>
+</div>

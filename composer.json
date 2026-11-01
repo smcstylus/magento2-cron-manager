@@ -2,7 +2,7 @@
     "name": "smcstylus/module-cron-manager",
     "description": "SMCstylus Cron Manager (Magento 2) – see every cron job, run, disable or reschedule it, and get an email when cron stops, a job keeps failing, hangs or a product feed goes stale.",
     "type": "magento2-module",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "license": "MIT",
     "require": {
         "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0",

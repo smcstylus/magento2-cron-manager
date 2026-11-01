@@ -43,6 +43,15 @@
             </argument>
         </arguments>
     </type>
+    <!-- Global, not adminhtml: an area config replaces the global "collections" argument of this factory as a whole,
+         which would leave every other admin grid without its data source ("Not registered handle"). -->
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="smccronmanager_history_listing_data_source" xsi:type="string">SMCstylus\CronManager\Model\ResourceModel\History\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
     <type name="SMCstylus\CronManager\Model\ResourceModel\History\Grid\Collection">
         <arguments>
             <argument name="mainTable" xsi:type="string">cron_schedule</argument>

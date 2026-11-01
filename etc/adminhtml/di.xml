@@ -18,11 +18,4 @@
             </argument>
         </arguments>
     </type>
-    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
-        <arguments>
-            <argument name="collections" xsi:type="array">
-                <item name="smccronmanager_history_listing_data_source" xsi:type="string">SMCstylus\CronManager\Model\ResourceModel\History\Grid\Collection</item>
-            </argument>
-        </arguments>
-    </type>
 </config>

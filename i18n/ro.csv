@@ -288,3 +288,18 @@ It does not delete data of other modules.,Nu șterge date ale altor module.
 """%1"" is a critical job: confirm twice to disable it.",„%1” este o sarcină critică: confirmă de două ori pentru a o dezactiva.
 The action failed. See the Cron Manager log.,Acțiunea a eșuat. Vezi jurnalul Cron Manager.
 "No alert recipients are set, so no email is sent. Add them under Stores > Configuration > SMCstylus > Cron Manager > Alerts > Recipients.","Nu sunt setați destinatari pentru alerte, deci nu se trimite niciun email. Adaugă-i la Stores > Configuration > SMCstylus > Cron Manager > Alerts > Recipients."
+No record,Fără istoric
+Broken,Stricat
+Off in settings,Oprit din setări
+"The class %1 does not exist, so this job is stopped automatically: it is no longer scheduled.","Clasa %1 nu există, deci job-ul e oprit automat: nu mai este programat."
+"No schedule: its feature is switched off in the settings, so Magento never starts it.","Fără program: funcția lui e oprită din setări, deci Magento nu îl pornește niciodată."
+"Magento keeps a successful run only %1 minutes, so an older run is not on record.","Magento păstrează o rulare reușită doar %1 minute, deci o rulare mai veche nu mai apare."
+Meaning,Înseamnă
+The last run finished without an error.,Ultima rulare s-a terminat fără eroare.
+The last run ended with an error; the message is in History.,Ultima rulare s-a terminat cu eroare; mesajul e în History.
+"Cron did not start the run in time, for example because cron was stopped.","Cron-ul nu a pornit rularea la timp, de exemplu pentru că era oprit."
+"The job points to a class or method that does not exist, often a leftover in the configuration from an older Magento. It could never run, so Cron Manager leaves it out of the cron schedule: it no longer runs and no longer fails.","Job-ul trimite la o clasă sau metodă care nu există, adesea un rest în configurare de la un Magento mai vechi. Nu ar putea rula niciodată, așa că Cron Manager îl scoate din programul cron: nu mai rulează și nu mai dă eroare."
+The job has no schedule because its feature is switched off in the settings of its module. Magento never starts it; switch the feature on to run it.,Job-ul nu are program pentru că funcția lui e oprită din setările modulului. Magento nu îl pornește niciodată; pornește funcția ca să ruleze.
+"Disabled here, in Cron Manager.","Dezactivat aici, în Cron Manager."
+"No run is in the cron history. Magento deletes successful runs after the Success History Lifetime of System > Cron, so a job that ran earlier can show this.","Nicio rulare nu e în istoricul cron. Magento șterge rulările reușite după Success History Lifetime din System > Cron, deci și un job care a rulat mai devreme poate arăta asta."
+Magento does not retry a missed or failed run: the job runs again at its next scheduled time. Use Run now to run it at once.,Magento nu reîncearcă o rulare ratată sau eșuată: job-ul rulează din nou la următoarea oră programată. Folosește Run now ca să ruleze imediat.

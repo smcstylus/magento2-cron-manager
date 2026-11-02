@@ -12,11 +12,14 @@ declare(strict_types=1);
 namespace SMCstylus\CronManager\Plugin\Cron;
 
 use Magento\Cron\Model\Config;
+use Magento\Framework\App\ResourceConnection;
+use SMCstylus\CronManager\Model\JobRunnable;
 use SMCstylus\CronManager\Model\OverrideRepository;
 use SMCstylus\MainCore\Logger\LoggerManager;
 
 /**
- * Applies disable and schedule overrides. Must never throw: cron depends on it.
+ * Leaves out the jobs cron cannot call (their class or method does not exist, e.g. Magento 1 leftovers in
+ * core_config_data), then applies disable and schedule overrides. Must never throw: cron depends on it.
  */
 class ConfigPlugin
 {
@@ -24,17 +27,31 @@ class ConfigPlugin
     private OverrideRepository $overrides;
     /** @var LoggerManager */
     private LoggerManager $loggerManager;
+    /** @var JobRunnable */
+    private JobRunnable $runnable;
+    /** @var ResourceConnection */
+    private ResourceConnection $resource;
     /** @var bool */
     private bool $logged = false;
+    /** @var bool waiting rows of left-out jobs are removed once per process */
+    private bool $cleaned = false;
 
     /**
      * @param OverrideRepository $overrides
      * @param LoggerManager $loggerManager
+     * @param JobRunnable $runnable
+     * @param ResourceConnection $resource
      */
-    public function __construct(OverrideRepository $overrides, LoggerManager $loggerManager)
-    {
+    public function __construct(
+        OverrideRepository $overrides,
+        LoggerManager $loggerManager,
+        JobRunnable $runnable,
+        ResourceConnection $resource
+    ) {
         $this->overrides = $overrides;
         $this->loggerManager = $loggerManager;
+        $this->runnable = $runnable;
+        $this->resource = $resource;
     }
 
     /**
@@ -49,6 +66,23 @@ class ConfigPlugin
                 return $result;
             }
             $out = $result;
+            $broken = [];
+            foreach ($out as $group => $jobs) {
+                foreach (is_array($jobs) ? $jobs : [] as $code => $job) {
+                    if (!$this->runnable->isRunnable((string)($job['instance'] ?? ''), (string)($job['method'] ?? ''))) {
+                        unset($out[$group][$code]);
+                        $broken[] = (string)$code;
+                    }
+                }
+            }
+            if ($broken && !$this->cleaned) {
+                // Magento would leave their waiting rows waiting forever
+                $this->cleaned = true;
+                $this->resource->getConnection()->delete(
+                    $this->resource->getTableName('cron_schedule'),
+                    ['status = ?' => 'pending', 'job_code IN (?)' => $broken]
+                );
+            }
             foreach ($this->overrides->all() as $code => $ov) {
                 foreach ($out as $group => $jobs) {
                     if (!is_array($jobs) || !isset($jobs[$code])) {

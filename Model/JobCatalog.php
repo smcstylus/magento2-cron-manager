@@ -28,6 +28,8 @@ class JobCatalog
     private CronExpression $cronExpression;
     /** @var OverrideRepository */
     private OverrideRepository $overrides;
+    /** @var JobRunnable */
+    private JobRunnable $runnable;
 
     /**
      * @param CronConfigData $cronData
@@ -35,19 +37,22 @@ class JobCatalog
      * @param ScopeConfigInterface $scopeConfig
      * @param CronExpression $cronExpression
      * @param OverrideRepository $overrides
+     * @param JobRunnable $runnable
      */
     public function __construct(
         CronConfigData $cronData,
         ResourceConnection $resource,
         ScopeConfigInterface $scopeConfig,
         CronExpression $cronExpression,
-        OverrideRepository $overrides
+        OverrideRepository $overrides,
+        JobRunnable $runnable
     ) {
         $this->cronData = $cronData;
         $this->resource = $resource;
         $this->scopeConfig = $scopeConfig;
         $this->cronExpression = $cronExpression;
         $this->overrides = $overrides;
+        $this->runnable = $runnable;
     }
 
     /**
@@ -93,7 +98,8 @@ class JobCatalog
                     !empty($s['last_run']) ? $this->utc($s['last_run']) : null,
                     $s['last_status'] ?? null,
                     isset($s['avg_seconds']) ? (float)$s['avg_seconds'] : null,
-                    isset($s['ok']) && ($s['ok'] + $s['err']) > 0 ? $s['ok'] / ($s['ok'] + $s['err']) : null
+                    isset($s['ok']) && ($s['ok'] + $s['err']) > 0 ? $s['ok'] / ($s['ok'] + $s['err']) : null,
+                    $this->isRunnable((string)($job['instance'] ?? ''), (string)($job['method'] ?? ''))
                 );
             }
         }
@@ -141,6 +147,16 @@ class JobCatalog
             $stats[$r['job_code']]['last_run'] = $r['last_run'];
         }
         return $stats;
+    }
+
+    /**
+     * @param string $instance
+     * @param string $method
+     * @return bool
+     */
+    public function isRunnable(string $instance, string $method): bool
+    {
+        return $this->runnable->isRunnable($instance, $method);
     }
 
     private function utc(string $dt): \DateTimeImmutable

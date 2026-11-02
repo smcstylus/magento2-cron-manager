@@ -288,3 +288,18 @@ It does not delete data of other modules.,It does not delete data of other modul
 """%1"" is a critical job: confirm twice to disable it.","""%1"" is a critical job: confirm twice to disable it."
 The action failed. See the Cron Manager log.,The action failed. See the Cron Manager log.
 "No alert recipients are set, so no email is sent. Add them under Stores > Configuration > SMCstylus > Cron Manager > Alerts > Recipients.","No alert recipients are set, so no email is sent. Add them under Stores > Configuration > SMCstylus > Cron Manager > Alerts > Recipients."
+No record,No record
+Broken,Broken
+Off in settings,Off in settings
+"The class %1 does not exist, so this job is stopped automatically: it is no longer scheduled.","The class %1 does not exist, so this job is stopped automatically: it is no longer scheduled."
+"No schedule: its feature is switched off in the settings, so Magento never starts it.","No schedule: its feature is switched off in the settings, so Magento never starts it."
+"Magento keeps a successful run only %1 minutes, so an older run is not on record.","Magento keeps a successful run only %1 minutes, so an older run is not on record."
+Meaning,Meaning
+The last run finished without an error.,The last run finished without an error.
+The last run ended with an error; the message is in History.,The last run ended with an error; the message is in History.
+"Cron did not start the run in time, for example because cron was stopped.","Cron did not start the run in time, for example because cron was stopped."
+"The job points to a class or method that does not exist, often a leftover in the configuration from an older Magento. It could never run, so Cron Manager leaves it out of the cron schedule: it no longer runs and no longer fails.","The job points to a class or method that does not exist, often a leftover in the configuration from an older Magento. It could never run, so Cron Manager leaves it out of the cron schedule: it no longer runs and no longer fails."
+The job has no schedule because its feature is switched off in the settings of its module. Magento never starts it; switch the feature on to run it.,The job has no schedule because its feature is switched off in the settings of its module. Magento never starts it; switch the feature on to run it.
+"Disabled here, in Cron Manager.","Disabled here, in Cron Manager."
+"No run is in the cron history. Magento deletes successful runs after the Success History Lifetime of System > Cron, so a job that ran earlier can show this.","No run is in the cron history. Magento deletes successful runs after the Success History Lifetime of System > Cron, so a job that ran earlier can show this."
+Magento does not retry a missed or failed run: the job runs again at its next scheduled time. Use Run now to run it at once.,Magento does not retry a missed or failed run: the job runs again at its next scheduled time. Use Run now to run it at once.

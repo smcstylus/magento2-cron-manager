@@ -66,10 +66,13 @@ $select = static function (string $name, array $opts, string $cur, string $all) 
                         <span class="smc-cron-pill smc-cron-pill-warn" title="<?= $escaper->escapeHtmlAttr(__('Module default: %1', $r->configExpr ?? '—')) ?>"><?= $escaper->escapeHtml(__('Overridden')) ?></span>
                     <?php endif; ?>
                 </td>
-                <td><?= $escaper->escapeHtml($r->disabled ? __('Disabled') : ($block->showDate($r->nextRun) ?: '—')) ?></td>
+                <td><?= $escaper->escapeHtml(in_array($status, ['disabled', 'broken', 'off'], true) ? $block->statusLabel($status) : ($block->showDate($r->nextRun) ?: '—')) ?></td>
                 <td>
-                    <span class="smc-cron-pill smc-cron-pill-<?= $block->pillClass($r) ?>"><?= $escaper->escapeHtml(__(ucfirst($status))) ?></span>
+                    <span class="smc-cron-pill smc-cron-pill-<?= $block->pillClass($r) ?>"><?= $escaper->escapeHtml($block->statusLabel($status)) ?></span>
                     <div class="smc-cron-sub"><?= $escaper->escapeHtml($block->showDate($r->lastRun)) ?></div>
+                    <?php if ($hint = $block->statusHint($r, $status)): ?>
+                        <div class="smc-cron-sub"><?= $escaper->escapeHtml($hint) ?></div>
+                    <?php endif; ?>
                 </td>
                 <td><?= $r->avgSeconds === null ? '—' : $escaper->escapeHtml(number_format($r->avgSeconds, 1)) ?></td>
                 <td><?= $r->successRate === null ? '—' : $escaper->escapeHtml((string)round($r->successRate * 100)) . '%' ?></td>

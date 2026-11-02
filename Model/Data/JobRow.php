@@ -28,6 +28,7 @@ class JobRow
      * @param string|null $lastStatus
      * @param float|null $avgSeconds
      * @param float|null $successRate
+     * @param bool $runnable false when the instance (class or DI virtual type) or the method does not exist
      */
     public function __construct(
         public readonly string $code,
@@ -43,7 +44,8 @@ class JobRow
         public readonly ?\DateTimeImmutable $lastRun,
         public readonly ?string $lastStatus,
         public readonly ?float $avgSeconds,
-        public readonly ?float $successRate
+        public readonly ?float $successRate,
+        public readonly bool $runnable = true
     ) {
     }
 }

@@ -36,7 +36,7 @@ the admin, and tells you.
 ## What it does
 
 - **Overview:** is cron running, the open problems, the slowest jobs, and a 6 h / 24 h / 7 d timeline with one bar per run.
-- **Jobs:** every job of every module with its schedule, next and last run, average duration and success rate. **Run now**, **Disable / Enable**, **Change schedule** (validated, with a preview of the next runs).
+- **Jobs:** every job of every module with its schedule, next and last run, average duration and success rate. A job whose class no longer exists is stopped automatically and shown as Broken; a job switched off in its module's settings is shown as such. **Run now**, **Disable / Enable**, **Change schedule** (validated, with a preview of the next runs).
 - **History:** a filterable grid over `cron_schedule` with full error messages, bulk delete and **Mark as failed** for runs stuck as "running".
 - **Feeds:** one tab for each product feed module found (Amasty Feed, Magebees ProductFeed): used, late, manual or unused, with the schedule and the last generation.
 - **SMCstylus:** a card per SMCstylus module with its jobs, latest run reports (taken, processed, failed, why it stopped) and open problems.

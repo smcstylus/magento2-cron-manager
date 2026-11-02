@@ -24,7 +24,37 @@ abstract class Base extends Template
      */
     public function statusOf(JobRow $r): string
     {
-        return $r->disabled ? 'disabled' : ($r->lastStatus ?? 'never');
+        if ($r->disabled) {
+            return 'disabled';
+        }
+        if (!$r->runnable) {
+            return 'broken';
+        }
+        // no schedule: the feature behind the job is switched off in its settings, Magento never starts it
+        return $r->effectiveExpr === null ? 'off' : ($r->lastStatus ?? 'never');
+    }
+
+    /**
+     * Why a job shows the given state, for the line under the pill.
+     *
+     * @param JobRow $r
+     * @param string $status
+     * @return string
+     */
+    public function statusHint(JobRow $r, string $status): string
+    {
+        switch ($status) {
+            case 'broken':
+                return (string)__('The class %1 does not exist, so this job is stopped automatically: it is no longer scheduled.', ltrim($r->instance, '\\') . '::' . $r->method);
+            case 'off':
+                return (string)__('No schedule: its feature is switched off in the settings, so Magento never starts it.');
+            case 'never':
+                $minutes = (int)$this->_scopeConfig->getValue('system/cron/' . $r->group . '/history_success_lifetime');
+                return $minutes > 0
+                    ? (string)__('Magento keeps a successful run only %1 minutes, so an older run is not on record.', $minutes)
+                    : '';
+        }
+        return '';
     }
 
     /**
@@ -42,7 +72,7 @@ abstract class Base extends Template
      */
     public function pillFor(string $status): string
     {
-        $map = ['success' => 'ok', 'error' => 'bad', 'missed' => 'warn', 'running' => 'warn'];
+        $map = ['success' => 'ok', 'error' => 'bad', 'broken' => 'bad', 'missed' => 'warn', 'running' => 'warn'];
         return $map[$status] ?? 'off';
     }
 
@@ -54,7 +84,8 @@ abstract class Base extends Template
     {
         $labels = [
             'success' => __('Success'), 'error' => __('Error'), 'missed' => __('Missed'),
-            'running' => __('Running'), 'disabled' => __('Disabled'), 'never' => __('Never'),
+            'running' => __('Running'), 'disabled' => __('Disabled'), 'never' => __('No record'),
+            'broken' => __('Broken'), 'off' => __('Off in settings'),
         ];
         return (string)($labels[$status] ?? $status);
     }

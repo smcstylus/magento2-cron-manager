@@ -54,7 +54,7 @@ class Jobs extends Base
             return (($filters['module'] ?? '') === '' || $r->module === $filters['module'])
                 && (($filters['group'] ?? '') === '' || $r->group === $filters['group'])
                 && ($status === '' || $this->statusOf($r) === $status)
-                && (empty($filters['problems']) || isset($withIncident[$r->code]) || in_array($r->lastStatus, ['error', 'missed'], true));
+                && (empty($filters['problems']) || isset($withIncident[$r->code]) || in_array($r->lastStatus, ['error', 'missed'], true) || $this->statusOf($r) === 'broken');
         });
     }
 
@@ -77,7 +77,7 @@ class Jobs extends Base
      */
     public function getStatuses(): array
     {
-        return ['success', 'error', 'missed', 'running', 'disabled', 'never'];
+        return ['success', 'error', 'missed', 'running', 'broken', 'off', 'disabled', 'never'];
     }
 
     /**

@@ -288,3 +288,18 @@ It does not delete data of other modules.,Il ne supprime pas les données des au
 """%1"" is a critical job: confirm twice to disable it.",« %1 » est une tâche critique : confirmez deux fois pour la désactiver.
 The action failed. See the Cron Manager log.,L'action a échoué. Consultez le journal de Cron Manager.
 "No alert recipients are set, so no email is sent. Add them under Stores > Configuration > SMCstylus > Cron Manager > Alerts > Recipients.","Aucun destinataire d'alerte n'est défini, donc aucun e-mail n'est envoyé. Ajoutez-les sous Stores > Configuration > SMCstylus > Cron Manager > Alerts > Recipients."
+No record,Aucun historique
+Broken,Cassé
+Off in settings,Désactivé dans les réglages
+"The class %1 does not exist, so this job is stopped automatically: it is no longer scheduled.","La classe %1 n'existe pas, cette tâche est donc arrêtée automatiquement : elle n'est plus planifiée."
+"No schedule: its feature is switched off in the settings, so Magento never starts it.","Aucune planification : sa fonction est désactivée dans les réglages, Magento ne la lance donc jamais."
+"Magento keeps a successful run only %1 minutes, so an older run is not on record.","Magento ne garde une exécution réussie que %1 minutes, une exécution plus ancienne n'apparaît donc plus."
+Meaning,Signification
+The last run finished without an error.,La dernière exécution s'est terminée sans erreur.
+The last run ended with an error; the message is in History.,La dernière exécution a fini en erreur ; le message est dans History.
+"Cron did not start the run in time, for example because cron was stopped.","Le cron n'a pas lancé l'exécution à temps, par exemple parce qu'il était arrêté."
+"The job points to a class or method that does not exist, often a leftover in the configuration from an older Magento. It could never run, so Cron Manager leaves it out of the cron schedule: it no longer runs and no longer fails.","La tâche pointe vers une classe ou une méthode qui n'existe pas, souvent un reste dans la configuration d'un ancien Magento. Elle ne pourrait jamais s'exécuter, Cron Manager la retire donc de la planification : elle ne s'exécute plus et n'échoue plus."
+The job has no schedule because its feature is switched off in the settings of its module. Magento never starts it; switch the feature on to run it.,La tâche n'a pas de planification car sa fonction est désactivée dans les réglages de son module. Magento ne la lance jamais ; activez la fonction pour l'exécuter.
+"Disabled here, in Cron Manager.","Désactivée ici, dans Cron Manager."
+"No run is in the cron history. Magento deletes successful runs after the Success History Lifetime of System > Cron, so a job that ran earlier can show this.","Aucune exécution dans l'historique du cron. Magento supprime les exécutions réussies après le Success History Lifetime de System > Cron, une tâche exécutée plus tôt peut donc afficher cet état."
+Magento does not retry a missed or failed run: the job runs again at its next scheduled time. Use Run now to run it at once.,Magento ne réessaie pas une exécution manquée ou en échec : la tâche s'exécute de nouveau à sa prochaine heure planifiée. Utilisez Run now pour l'exécuter tout de suite.

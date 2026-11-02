@@ -4,6 +4,18 @@ All notable changes to this module are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.1.0] - 2026-11-02
+
+### Added
+
+- Jobs whose class or method does not exist (for example a leftover from an older Magento in the configuration) are stopped automatically: they are left out of the cron schedule and their waiting rows are removed. The Jobs page lists them as **Broken**, with the reason.
+- Jobs page: **Off in settings** for a job without a schedule because its feature is switched off. Both new states are in the status filter.
+- Help: what every state means, and that Magento does not retry a missed or failed run.
+
+### Changed
+
+- "Never" is now **No record**, with the reason: Magento deletes successful runs after the Success History Lifetime (60 minutes by default).
+
 ## [1.0.1] - 2026-11-01
 
 ### Fixed

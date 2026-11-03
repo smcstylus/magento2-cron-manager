@@ -4,6 +4,13 @@ All notable changes to this module are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.1.1] - 2026-11-03
+
+### Changed
+
+- Missed Runs per Hour is 20 by default instead of 5. Jobs that run every minute (the index jobs) miss a few runs whenever a long reindex holds them up; with 5 that opened an alert and a recovery email several times a day although nothing was wrong. A shop that already saved its own value keeps it.
+- Help: the "Job misses its schedule" state refers to that setting instead of a fixed number.
+
 ## [1.1.0] - 2026-11-02
 
 ### Added

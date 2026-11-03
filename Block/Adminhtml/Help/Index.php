@@ -115,7 +115,7 @@ class Index extends AbstractHelp
                         [(string)__('Cron has stopped'), (string)__('No job has started for 15 minutes.')],
                         [(string)__('Job keeps failing'), (string)__('The last 3 runs of the same job all ended in an error.')],
                         [(string)__('Job is stuck'), (string)__('A run has been "running" for more than 60 minutes.')],
-                        [(string)__('Job misses its schedule'), (string)__('5 or more runs were missed within the last hour.')],
+                        [(string)__('Job misses its schedule'), (string)__('At least as many runs as Missed Runs per Hour (20 by default) were missed within the last hour.')],
                         [(string)__('Job fails on some items'), (string)__('The last 3 run reports of the job all have failed items.')],
                         [(string)__('Feed is late'), (string)__('A scheduled feed was not generated within 2 hours of its scheduled time.')],
                     ]],

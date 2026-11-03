@@ -255,7 +255,7 @@ Problem,Problemă
 No job has started for 15 minutes.,Nicio sarcină nu a pornit de 15 minute.
 The last 3 runs of the same job all ended in an error.,Ultimele 3 rulări ale aceleiași sarcini s-au încheiat cu eroare.
 "A run has been ""running"" for more than 60 minutes.",O rulare e „running” de mai mult de 60 de minute.
-5 or more runs were missed within the last hour.,5 sau mai multe rulări ratate în ultima oră.
+At least as many runs as Missed Runs per Hour (20 by default) were missed within the last hour.,În ultima oră au fost ratate cel puțin atâtea rulări cât „Missed Runs per Hour” (implicit 20).
 The last 3 run reports of the job all have failed items.,Ultimele 3 rapoarte de rulare ale sarcinii au elemente eșuate.
 A scheduled feed was not generated within 2 hours of its scheduled time.,Un feed programat nu a fost generat în 2 ore de la momentul programat.
 "A problem closes by itself when its cause is gone, with a ""recovered"" email. Jobs can be left out of the alerts in the settings, one code per line. An optional daily digest lists the problems still open and arrives with the first cron run after 08:00.","O problemă se închide singură când dispare cauza, cu un email „recuperat”. Sarcinile pot fi scoase din alerte în setări, un cod pe linie. Un rezumat zilnic opțional listează problemele încă deschise și vine la prima rulare de cron după ora 08:00."

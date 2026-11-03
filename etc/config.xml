@@ -23,7 +23,7 @@
                 <stopped_threshold>15</stopped_threshold>
                 <failing_runs>3</failing_runs>
                 <stuck_minutes>60</stuck_minutes>
-                <missed_per_hour>5</missed_per_hour>
+                <missed_per_hour>20</missed_per_hour>
                 <excluded_jobs></excluded_jobs>
                 <daily_digest>0</daily_digest>
             </alerts>

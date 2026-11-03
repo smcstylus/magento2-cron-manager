@@ -255,7 +255,7 @@ Problem,Problem
 No job has started for 15 minutes.,No job has started for 15 minutes.
 The last 3 runs of the same job all ended in an error.,The last 3 runs of the same job all ended in an error.
 "A run has been ""running"" for more than 60 minutes.","A run has been ""running"" for more than 60 minutes."
-5 or more runs were missed within the last hour.,5 or more runs were missed within the last hour.
+At least as many runs as Missed Runs per Hour (20 by default) were missed within the last hour.,At least as many runs as Missed Runs per Hour (20 by default) were missed within the last hour.
 The last 3 run reports of the job all have failed items.,The last 3 run reports of the job all have failed items.
 A scheduled feed was not generated within 2 hours of its scheduled time.,A scheduled feed was not generated within 2 hours of its scheduled time.
 "A problem closes by itself when its cause is gone, with a ""recovered"" email. Jobs can be left out of the alerts in the settings, one code per line. An optional daily digest lists the problems still open and arrives with the first cron run after 08:00.","A problem closes by itself when its cause is gone, with a ""recovered"" email. Jobs can be left out of the alerts in the settings, one code per line. An optional daily digest lists the problems still open and arrives with the first cron run after 08:00."

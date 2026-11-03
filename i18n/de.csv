@@ -255,7 +255,7 @@ Problem,Problem
 No job has started for 15 minutes.,Seit 15 Minuten ist keine Aufgabe gestartet.
 The last 3 runs of the same job all ended in an error.,Die letzten 3 Läufe derselben Aufgabe endeten mit einem Fehler.
 "A run has been ""running"" for more than 60 minutes.",Ein Lauf ist seit mehr als 60 Minuten „running“.
-5 or more runs were missed within the last hour.,5 oder mehr verpasste Läufe innerhalb der letzten Stunde.
+At least as many runs as Missed Runs per Hour (20 by default) were missed within the last hour.,Mindestens so viele Läufe wie „Missed Runs per Hour“ (standardmäßig 20) wurden in der letzten Stunde verpasst.
 The last 3 run reports of the job all have failed items.,Die letzten 3 Laufberichte der Aufgabe enthalten fehlgeschlagene Elemente.
 A scheduled feed was not generated within 2 hours of its scheduled time.,Ein geplanter Feed wurde nicht innerhalb von 2 Stunden nach seinem Zeitpunkt erzeugt.
 "A problem closes by itself when its cause is gone, with a ""recovered"" email. Jobs can be left out of the alerts in the settings, one code per line. An optional daily digest lists the problems still open and arrives with the first cron run after 08:00.","Ein Problem schließt sich von selbst, wenn die Ursache weg ist, mit einer E-Mail „behoben“. Aufgaben lassen sich in den Einstellungen von den Warnungen ausnehmen, ein Code pro Zeile. Eine optionale tägliche Zusammenfassung listet die noch offenen Probleme und kommt mit dem ersten Cron-Lauf nach 08:00 Uhr."

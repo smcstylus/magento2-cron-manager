@@ -1,8 +1,13 @@
 /* SMCstylus_CronManager – shared admin styles */
 .smc-cron-filters { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 16px; }
+.smc-jobs-card .smc-cron-filters { margin-bottom: 0; }
+.smc-cron-filters .admin__control-select { width: auto; min-width: 150px; max-width: 260px; }
+.smc-cron-check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.smc-cron-check input { accent-color: #514943; margin: 0; }
 .smc-cron-count { margin-left: auto; color: #75706b; }
 .smc-cron-table td { vertical-align: top; }
-.smc-cron-table code { background: #f5f3f1; padding: 1px 5px; border-radius: 3px; }
+.smc-cron-table code { background: #f5f3f1; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+.smc-cron-sub.smc-cron-hint { word-break: normal; overflow-wrap: anywhere; }
 .smc-cron-disabled { opacity: .65; }
 .smc-cron-sub { color: #75706b; font-size: 12px; margin-top: 2px; word-break: break-all; }
 .smc-cron-pill { display: inline-block; padding: 1px 9px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; }
@@ -10,9 +15,11 @@
 .smc-cron-pill-warn { background: #fdf0cf; color: #7a5200; }
 .smc-cron-pill-bad { background: #fbe0dc; color: #a3231a; }
 .smc-cron-pill-off { background: #e8e6e3; color: #55504b; }
-.smc-cron-actions form { display: inline-block; margin: 0 4px 4px 0; }
-.smc-cron-actions .smc-cron-resched { display: block; }
-.smc-cron-expr { width: 150px; font-family: monospace; }
+.smc-cron-actions { min-width: 190px; }
+.smc-cron-actions form, .smc-cron-actions > span { display: inline-block; margin: 0 6px 8px 0; vertical-align: top; }
+.smc-cron-actions .smc-cron-resched { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0; white-space: normal; }
+.smc-cron-actions .smc-cron-resched .smc-cron-preview { flex-basis: 100%; margin-top: 0; }
+.smc-cron-expr.admin__control-text { width: 130px; font-family: monospace; }
 .smc-cron-preview { font-size: 12px; color: #55504b; margin-top: 4px; }
 .smc-cron-preview.smc-cron-invalid { color: #a3231a; }
 .smc-cron-msg summary { cursor: pointer; }
@@ -130,8 +137,14 @@
     .smc-tl-grid { --smc-name: 110px; }
     .smc-card { padding: 16px; }
 }
-.smc-feeds .data-grid thead th { background: #faf9f8; color: var(--smc-muted); font-size: 12px; font-weight: 600; padding: 10px 24px; border: 0; border-bottom: 1px solid var(--smc-line); text-align: left; }
-.smc-feeds .data-grid tbody td { padding: 12px 24px; border: 0; border-bottom: 1px solid #f0eeec; background: var(--smc-surface); }
-.smc-feeds .data-grid tbody tr:last-child td { border-bottom: 0; }
-@media (hover: hover) and (pointer: fine) { .smc-feeds .data-grid tbody tr:hover td { background: #fbfaf9; } }
+.smc-feeds .data-grid thead th, .smc-jobs-card .data-grid thead th { background: #faf9f8; color: var(--smc-muted); font-size: 12px; font-weight: 600; padding: 10px 24px; border: 0; border-bottom: 1px solid var(--smc-line); text-align: left; }
+.smc-feeds .data-grid tbody td, .smc-jobs-card .data-grid tbody td { padding: 12px 24px; border: 0; border-bottom: 1px solid #f0eeec; background: var(--smc-surface); }
+.smc-feeds .data-grid tbody tr:last-child td, .smc-jobs-card .data-grid tbody tr:last-child td { border-bottom: 0; }
+@media (hover: hover) and (pointer: fine) { .smc-feeds .data-grid tbody tr:hover td, .smc-jobs-card .data-grid tbody tr:hover td { background: #fbfaf9; } }
+.smc-jobs-card .smc-cron-table { margin: 0; width: 100%; }
+.smc-jobs-card .data-grid tbody td { padding: 14px 16px; vertical-align: top; }
+.smc-jobs-card .data-grid thead th { padding: 10px 16px; }
+.smc-jobs-card .smc-cron-table td:first-child { width: 26%; }
+.smc-jobs-card .smc-cron-table td:first-child strong { overflow-wrap: anywhere; }
+.smc-jobs-card .smc-cron-table td:nth-child(3) { white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .smc-cron * { transition-duration: 0ms !important; } }

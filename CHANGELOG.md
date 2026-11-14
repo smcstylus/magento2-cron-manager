@@ -4,6 +4,13 @@ All notable changes to this module are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.1.2] - 2026-11-14
+
+### Changed
+
+- Jobs page in the same card style as Overview, Feeds and SMCstylus: the filters sit in the card bar with the admin's own select boxes, the table has the light header and roomy rows of Feeds, and the actions line up (Run now and Disable side by side, then the schedule field and Reschedule).
+- The schedule expression and the next run date stay on one line; long job codes and class names wrap instead of widening the table, so nothing runs off the page on a 1024 px screen.
+
 ## [1.1.1] - 2026-11-03
 
 ### Changed

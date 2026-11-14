@@ -17,7 +17,7 @@ $formKey = $block->getFormKey();
 $back = '<input type="hidden" name="back" value="' . $escaper->escapeHtmlAttr(http_build_query(array_filter($f))) . '">';
 $act = static fn(string $a) => $block->getUrl('*/*/' . $a);
 $select = static function (string $name, array $opts, string $cur, string $all) use ($escaper) {
-    $h = '<select name="' . $name . '"><option value="">' . $escaper->escapeHtml($all) . '</option>';
+    $h = '<select name="' . $name . '" class="admin__control-select" aria-label="' . $escaper->escapeHtmlAttr($all) . '"><option value="">' . $escaper->escapeHtml($all) . '</option>';
     foreach ($opts as $o) {
         $h .= '<option value="' . $escaper->escapeHtmlAttr($o) . '"' . ($o === $cur ? ' selected' : '') . '>'
             . $escaper->escapeHtml($o) . '</option>';
@@ -26,13 +26,14 @@ $select = static function (string $name, array $opts, string $cur, string $all) 
 };
 ?>
 <div class="smc-cron" id="smc-cron-jobs" data-mage-init='{"SMCstylus_CronManager/js/cron-manager": {"previewUrl": "<?= $escaper->escapeJs($block->getUrl('*/*/preview')) ?>"}}'>
-    <form class="smc-cron-filters" method="get" action="<?= $escaper->escapeUrl($block->getUrl('*/*/index')) ?>">
+    <div class="smc-card smc-card-flush smc-jobs-card">
+    <form class="smc-bar smc-cron-filters" method="get" action="<?= $escaper->escapeUrl($block->getUrl('*/*/index')) ?>">
         <?= $select('module', $choices['modules'], $f['module'], (string)__('All modules')) ?>
         <?= $select('group', $choices['groups'], $f['group'], (string)__('All groups')) ?>
         <?= $select('status', $block->getStatuses(), $f['status'], (string)__('Any status')) ?>
-        <label><input type="checkbox" name="problems" value="1"<?= $f['problems'] ? ' checked' : '' ?>> <?= $escaper->escapeHtml(__('Only with problems')) ?></label>
+        <label class="smc-cron-check"><input type="checkbox" name="problems" value="1"<?= $f['problems'] ? ' checked' : '' ?>> <?= $escaper->escapeHtml(__('Only with problems')) ?></label>
         <button type="submit" class="action-default"><?= $escaper->escapeHtml(__('Filter')) ?></button>
-        <a href="<?= $escaper->escapeUrl($block->getUrl('*/*/index')) ?>"><?= $escaper->escapeHtml(__('Reset filters')) ?></a>
+        <a class="smc-link" href="<?= $escaper->escapeUrl($block->getUrl('*/*/index')) ?>"><?= $escaper->escapeHtml(__('Reset filters')) ?></a>
         <span class="smc-cron-count"><?= $escaper->escapeHtml(__('%1 job(s)', count($rows))) ?></span>
     </form>
 
@@ -71,7 +72,7 @@ $select = static function (string $name, array $opts, string $cur, string $all) 
                     <span class="smc-cron-pill smc-cron-pill-<?= $block->pillClass($r) ?>"><?= $escaper->escapeHtml($block->statusLabel($status)) ?></span>
                     <div class="smc-cron-sub"><?= $escaper->escapeHtml($block->showDate($r->lastRun)) ?></div>
                     <?php if ($hint = $block->statusHint($r, $status)): ?>
-                        <div class="smc-cron-sub"><?= $escaper->escapeHtml($hint) ?></div>
+                        <div class="smc-cron-sub smc-cron-hint"><?= $escaper->escapeHtml($hint) ?></div>
                     <?php endif; ?>
                 </td>
                 <td><?= $r->avgSeconds === null ? '—' : $escaper->escapeHtml(number_format($r->avgSeconds, 1)) ?></td>
@@ -103,7 +104,7 @@ $select = static function (string $name, array $opts, string $cur, string $all) 
                             <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($formKey) ?>">
                             <input type="hidden" name="job" value="<?= $escaper->escapeHtmlAttr($r->code) ?>">
                             <?= $back ?>
-                            <input type="text" name="expr" class="smc-cron-expr" value="<?= $escaper->escapeHtmlAttr($r->effectiveExpr ?? '') ?>"
+                            <input type="text" name="expr" class="admin__control-text smc-cron-expr" value="<?= $escaper->escapeHtmlAttr($r->effectiveExpr ?? '') ?>"
                                    placeholder="*/5 * * * *" aria-label="<?= $escaper->escapeHtmlAttr(__('Cron expression')) ?>">
                             <button type="submit" class="action-default"><?= $escaper->escapeHtml(__('Reschedule')) ?></button>
                             <?php if ($r->overridden): ?>
@@ -117,4 +118,5 @@ $select = static function (string $name, array $opts, string $cur, string $all) 
         <?php endforeach; ?>
         </tbody>
     </table>
+    </div>
 </div>

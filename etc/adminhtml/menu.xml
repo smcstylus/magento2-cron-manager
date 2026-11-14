@@ -29,7 +29,7 @@
         <add id="SMCstylus_CronManager::smc" title="SMCstylus" module="SMCstylus_CronManager"
              parent="SMCstylus_CronManager::section" action="smccronmanager/smc/index" sortOrder="265"
              resource="SMCstylus_CronManager::view"/>
-        <add id="SMCstylus_CronManager::config" title="Configuration" module="SMCstylus_CronManager"
+        <add id="SMCstylus_CronManager::config" title="Settings" module="SMCstylus_CronManager"
              parent="SMCstylus_CronManager::section" action="adminhtml/system_config/edit/section/smc_cron_manager"
              sortOrder="266" resource="SMCstylus_CronManager::config"/>
         <add id="SMCstylus_CronManager::help" title="Help" module="SMCstylus_CronManager"

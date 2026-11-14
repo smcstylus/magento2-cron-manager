@@ -303,3 +303,4 @@ The job has no schedule because its feature is switched off in the settings of i
 "Disabled here, in Cron Manager.",Hier in Cron Manager deaktiviert.
 "No run is in the cron history. Magento deletes successful runs after the Success History Lifetime of System > Cron, so a job that ran earlier can show this.","Kein Lauf im Cron-Verlauf. Magento löscht erfolgreiche Läufe nach der Success History Lifetime unter System > Cron, daher kann auch ein Job, der früher lief, dies zeigen."
 Magento does not retry a missed or failed run: the job runs again at its next scheduled time. Use Run now to run it at once.,Magento wiederholt einen verpassten oder fehlgeschlagenen Lauf nicht: Der Job läuft zur nächsten geplanten Zeit wieder. Mit Run now läuft er sofort.
+"Settings","Einstellungen"

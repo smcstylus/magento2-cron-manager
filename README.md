@@ -59,7 +59,7 @@ the admin, and tells you.
 
 - Magento Open Source / Adobe Commerce 2.4.6 or later (tested up to 2.4.6-p15)
 - PHP 8.1 – 8.4 (tested on 8.1)
-- [SMCstylus_MainCore](https://github.com/smcstylus/magento2-main-core) 1.14.0 or later
+- [SMCstylus_MainCore](https://github.com/smcstylus/magento2-main-core) 1.30.5 or later
 - A working email transport for the alerts
 - No other module is required. Amasty Feed and Magebees ProductFeed are optional and are never modified.
 
